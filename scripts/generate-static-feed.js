@@ -66,6 +66,10 @@ try {
   console.log(`Forecast ledger: ${tracker.records.length} recorded, ${tracker.records.filter((record) => record.result && !record.excludedReason).length} settled (${publication}).`)
 } catch (error) {
   // A failed build leaves the previously deployed Pages site intact.
-  console.error(`Could not generate the community snapshot: ${error.message}`)
+  const reason = `Could not generate the community snapshot: ${error.message}`
+  console.error(reason)
+  // Job logs are not always retrievable, but annotations are: without this the
+  // only visible symptom of a failed refresh is the red mark.
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::${reason.replace(/\r?\n/g, ' ').slice(0, 900)}`)
   process.exitCode = 1
 }

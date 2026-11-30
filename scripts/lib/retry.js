@@ -11,7 +11,11 @@ export async function withRetry(task, { attempts = 4, baseMs = 2000, jitterMs = 
       lastError = error
       if (attempt === attempts) break
       const wait = baseMs * 2 ** (attempt - 1) + Math.floor(Math.random() * jitterMs)
-      log(`Attempt ${attempt} failed (${error.message}); retrying in ${wait}ms`)
+      const line = `Attempt ${attempt} failed (${error.message}); retrying in ${wait}ms`
+      log(line)
+      // Surface each attempt in the run's annotations, which stay readable even
+      // when the job log cannot be downloaded.
+      if (process.env.GITHUB_ACTIONS) console.log(`::warning::${line.replace(/\r?\n/g, ' ').slice(0, 900)}`)
       await sleep(wait)
     }
   }
