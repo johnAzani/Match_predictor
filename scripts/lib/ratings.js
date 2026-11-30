@@ -24,7 +24,7 @@ export const DEFAULT_FIT = Object.freeze({
   // Games of prior: a club with four games played keeps a quarter of its rating.
   ridge: 2,
   rho: -0.08,
-  minimumMatches: 30,
+  minimumMatches: 15,
 })
 
 const DAY = 24 * 60 * 60 * 1000

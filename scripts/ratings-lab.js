@@ -103,19 +103,11 @@ export function walkForward(matches, grid = GRID) {
     const past = matches.slice(0, start)
     if (past.length < 60) continue
     const bucket = matches.slice(start, start + BUCKET)
-    const byLeague = new Map()
-    for (const match of past) {
-      if (!byLeague.has(match.league)) byLeague.set(match.league, [])
-      byLeague.get(match.league).push(match)
-    }
+    // One fit over every past match, with a goal level per competition: clubs
+    // rarely cross leagues, so pooling them is what makes a sparse league
+    // fittable at all, while the per-league level keeps the goal rates honest.
     const fits = new Map()
-    for (const xi of grid.xi) {
-      const perLeague = new Map()
-      for (const [league, history] of byLeague) {
-        perLeague.set(league, fitRatings(history, { ...DEFAULT_FIT, xi }))
-      }
-      fits.set(xi, perLeague)
-    }
+    for (const xi of grid.xi) fits.set(xi, fitRatings(past, { ...DEFAULT_FIT, xi }))
 
     for (const match of bucket) {
       const home = averagesFromHistory(past, match.home)
@@ -125,7 +117,7 @@ export function walkForward(matches, grid = GRID) {
       const row = { actual: outcomeKey(match), baseline: baselinePrediction.probabilitiesExact }
       let scored = false
       for (const config of configs) {
-        const fit = fits.get(config.xi).get(match.league)
+        const fit = fits.get(config.xi)
         const prediction = ratingsProbabilities(fit, match.home, match.away, { rho: config.rho, league: match.league })
         if (!prediction) continue
         row[config.id] = prediction.probabilitiesExact
