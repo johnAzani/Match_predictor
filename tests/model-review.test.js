@@ -7,6 +7,7 @@ import {
   marketBreakdown,
   reviewModel,
   reviewVerdict,
+  CHALLENGERS,
   scoreChallengers,
 } from '../src/lib/modelReview.js'
 import { predictMatch } from '../src/lib/predictions.js'
@@ -126,7 +127,8 @@ describe('shadow models', () => {
   it('keeps both scores on the same match and never rewrites the record', () => {
     const original = structuredClone(records)
     const scored = scoreChallengers(records)
-    expect(scored).toHaveLength(4)
+    expect(scored).toHaveLength(CHALLENGERS.length)
+    expect(CHALLENGERS.length).toBeGreaterThanOrEqual(8)
     for (const challenger of scored) {
       expect(challenger.better + challenger.worse + challenger.unchanged).toBe(4)
       expect(Number.isFinite(challenger.meanDelta)).toBe(true)

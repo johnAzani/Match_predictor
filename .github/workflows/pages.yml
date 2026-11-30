@@ -182,6 +182,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAGES_BASE_URL: ${{ needs.deploy.outputs.page_url }}
+      # The model grid is scored against the same ledger the site published, so
+      # a claimed improvement is always measured on public forecasts.
+      - name: Score the model grid against the published ledger
+        run: node scripts/model-lab.js
+        env:
+          TRACK_RECORD_PATH: backup-build/track-record.json
+          MODEL_LAB_OUT: reports/model-lab.json
+      - name: Commit the model lab report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ ! -f reports/model-lab.json ]; then exit 0; fi
+          git add reports/model-lab.json
+          if git diff --cached --quiet; then
+            echo "### Model lab unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "model: refresh the lab report"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git pull --rebase origin main
+          git push
+          echo "### Model lab report committed" >> "$GITHUB_STEP_SUMMARY"
 
   notify:
     # This job also runs after failed/skipped dependencies, but not when the

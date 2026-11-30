@@ -17,6 +17,13 @@ export const CHALLENGERS = Object.freeze([
   { id: 'home-edge-1.20', label: 'Bigger home edge', note: 'Home advantage raised to 1.20', model: { homeAdvantage: 1.2, awayAdvantage: 0.94 } },
   { id: 'form-off', label: 'Ignore recent form', note: 'Form weight set to zero', model: { formWeight: 0 } },
   { id: 'form-strong', label: 'Heavier form weight', note: 'Form can move the rate by ±20%', model: { formWeight: 0.4 } },
+  // Structural challengers: the quantities that actually matter — how good a
+  // team is relative to the league, and how likely a low score is. Both are
+  // measured on the same settled matches before anything is promoted.
+  { id: 'ratings-k6', label: 'League-relative ratings', note: 'Attack and defence against the league mean, six games of shrinkage', model: { leagueBaseline: true, shrinkage: 6 } },
+  { id: 'ratings-k12', label: 'Heavier shrinkage', note: 'Twelve games of shrinkage towards the league mean', model: { leagueBaseline: true, shrinkage: 12 } },
+  { id: 'draw-fix', label: 'Draw correction', note: 'Dixon–Coles fix so low scores are not mispriced', model: { rho: -0.08 } },
+  { id: 'ratings-k6-draw', label: 'Ratings + draw correction', note: 'League-relative ratings with the Dixon–Coles fix', model: { leagueBaseline: true, shrinkage: 6, rho: -0.08 } },
 ])
 
 export const CONFIDENCE_BANDS = Object.freeze([
