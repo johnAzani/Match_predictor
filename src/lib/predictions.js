@@ -92,6 +92,27 @@ function lowScoreWeight(home, away, homeRate, awayRate, rho) {
   return 1
 }
 
+// One score grid in, three outcome probabilities out. Shared so the fitted
+// ratings model and the published averages model answer the same question in
+// exactly the same way.
+export function outcomeProbabilities(homeGoals, awayGoals, { rho = 0 } = {}) {
+  const homeScores = poissonSeries(homeGoals)
+  const awayScores = poissonSeries(awayGoals)
+  const outcomes = [0, 0, 0]
+  let total = 0
+  let likelyScore = { home: 0, away: 0, probability: 0 }
+  homeScores.forEach((homeProbability, home) => {
+    awayScores.forEach((awayProbability, away) => {
+      const probability = homeProbability * awayProbability * lowScoreWeight(home, away, homeGoals, awayGoals, rho)
+      total += probability
+      outcomes[home > away ? 0 : home === away ? 1 : 2] += probability
+      if (probability > likelyScore.probability) likelyScore = { home, away, probability }
+    })
+  })
+  const exact = outcomes.map((value) => value / total)
+  return { probabilitiesExact: { home: exact[0], draw: exact[1], away: exact[2] }, likelyScore }
+}
+
 export function predictWithModel(fixture, model) {
   const params = { ...DEFAULT_MODEL, ...model }
   const { homeAdvantage, awayAdvantage, formWeight, rho, leagueBaseline, shrinkage } = params
@@ -101,22 +122,8 @@ export function predictWithModel(fixture, model) {
       expectedGoals(fixture.home, fixture.away, homeAdvantage, formWeight),
       expectedGoals(fixture.away, fixture.home, awayAdvantage, formWeight),
     ]
-  const homeScores = poissonSeries(homeGoals)
-  const awayScores = poissonSeries(awayGoals)
-  const outcomes = [0, 0, 0]
-  let total = 0
-  let likelyScore = { home: 0, away: 0, probability: 0 }
-
-  homeScores.forEach((homeProbability, home) => {
-    awayScores.forEach((awayProbability, away) => {
-      const probability = homeProbability * awayProbability * lowScoreWeight(home, away, homeGoals, awayGoals, rho)
-      total += probability
-      outcomes[home > away ? 0 : home === away ? 1 : 2] += probability
-      if (probability > likelyScore.probability) likelyScore = { home, away, probability }
-    })
-  })
-
-  const exact = outcomes.map((value) => value / total)
+  const { probabilitiesExact, likelyScore } = outcomeProbabilities(homeGoals, awayGoals, { rho })
+  const exact = [probabilitiesExact.home, probabilitiesExact.draw, probabilitiesExact.away].map((value) => Math.max(0, value))
   const [home, draw, away] = roundPercentages(exact)
   const choices = [
     { key: 'home', label: 'Home win', team: fixture.home, percent: home },
