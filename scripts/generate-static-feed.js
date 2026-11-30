@@ -5,6 +5,7 @@ import { createDataService } from '../server/data-service.js'
 import { updateTracker } from '../server/tracker.js'
 import { TRACKER_VERSION } from '../src/lib/tracker.js'
 import { assertLedgerContinuity } from './lib/ledger-integrity.js'
+import { withRetry } from './lib/retry.js'
 import { APPROVED_FEED_SOURCE } from '../server/ledger-source.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -37,7 +38,8 @@ try {
   const mode = process.env.MATCHDAY_SOURCE ?? (APPROVED_FEED_SOURCE === 'five-dollar-football' ? 'five-dollar' : 'community')
   const provider = mode === 'five-dollar' ? { apiKey: process.env.FIVE_DOLLAR_API_KEY ?? '' } : null
   if (provider && !provider.apiKey.trim()) throw new Error('The five-dollar feed needs FIVE_DOLLAR_API_KEY as a server-side secret')
-  const input = await createDataService({ fetchImpl, provider }).getTrackingInput()
+  // A fresh service per attempt: the service caches its own failures.
+  const input = await withRetry(() => createDataService({ fetchImpl, provider }).getTrackingInput())
   const tracker = updateTracker(previous, input, new Date(), publication)
   assertLedgerContinuity(previous, tracker)
   // The next Pages build must expect a verified release backup. Local preview
