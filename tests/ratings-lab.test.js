@@ -60,8 +60,9 @@ describe('fitted ratings', () => {
     expect(fit.gamma).toBeLessThan(0.4)
   })
 
-  it('refuses to rate a league it has barely seen', () => {
-    const short = syntheticMatches(20).map((match) => ({ ...match, ms: Date.parse(`${match.date}T12:00:00Z`) }))
+  it('refuses to rate a competition it has barely seen', () => {
+    // Below the minimum a fit is not published at all, rather than guessed.
+    const short = syntheticMatches(10).map((match) => ({ ...match, ms: Date.parse(`${match.date}T12:00:00Z`) }))
     const fit = fitRatings(short)
     expect(fit.ready).toBe(false)
     expect(ratingsProbabilities(fit, 'Strong', 'Weak')).toBeNull()
@@ -133,6 +134,33 @@ describe('walk-forward comparison', () => {
       ],
     })
     expect(fixtures.map((match) => match.id)).toEqual(['a', 'b'])
+  })
+
+  it('still evaluates when the history is spread over many competitions', () => {
+    // A real ledger is thin per league: eight leagues of forty matches must not
+    // produce an empty report the way per-league fitting did.
+    const next = random(23)
+    const fixtures = []
+    for (let league = 0; league < 8; league += 1) {
+      const base = 0.2 + league * 0.05
+      const clubs = [0, 1, 2, 3].map((index) => ({ name: `L${league}T${index}`, att: (index - 1.5) * 0.25, def: (1.5 - index) * 0.2 }))
+      for (let index = 0; index < 40; index += 1) {
+        const home = clubs[index % 4]
+        const away = clubs[(index + 1) % 4]
+        const date = new Date(Date.UTC(2026, 7, 1 + Math.floor(index / 5))).toISOString().slice(0, 10)
+        fixtures.push({
+          id: `L${league}-${index}`,
+          league: { id: `L${league}` },
+          day: date,
+          home: { name: home.name },
+          away: { name: away.name },
+          result: { date, homeGoals: poisson(Math.exp(base + 0.25 + home.att + away.def), next), awayGoals: poisson(Math.exp(base + away.att + home.def), next) },
+        })
+      }
+    }
+    const report = walkForward(completedFixtures({ fixtures }))
+    expect(report.evaluated).toBeGreaterThan(100)
+    expect(report.rankings.every((row) => row.count === report.evaluated)).toBe(true)
   })
 
   it('scores both models on the same fixtures and never looks ahead', () => {
