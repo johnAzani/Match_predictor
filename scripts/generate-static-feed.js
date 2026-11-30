@@ -46,22 +46,6 @@ try {
   await mkdir(dirname(destination), { recursive: true })
   await writeAtomically(trackerPath, tracker)
   await writeAtomically(destination, data)
-  // The settled history the snapshot was built from, kept for the model lab.
-  // The site never requests it, and it is a diagnostic: if it cannot be written
-  // the snapshot still publishes, because a lab file must never fail a deploy.
-  try {
-    const history = (input?.datasets ?? []).flatMap((dataset) => (dataset?.results ?? []).map((result) => ({
-      date: result.date, league: dataset.league?.id ?? 'all',
-      home: result.home, away: result.away,
-      homeGoals: result.homeGoals, awayGoals: result.awayGoals,
-    })))
-    await writeAtomically(resolve(root, 'public/data/history.json'), { results: history })
-    console.log(`Model history: ${history.length} settled results`)
-  } catch (error) {
-    console.warn(`Could not write the model history: ${error.message}`)
-  }
-  console.log(`Static snapshot: ${data.fixtures.length} fixtures, ${data.source.availableLeagueCount} leagues, fetched ${data.source.fetchedAt}`)
-  console.log(`Forecast ledger: ${tracker.records.length} recorded, ${tracker.records.filter((record) => record.result && !record.excludedReason).length} settled (${publication}).`)
 } catch (error) {
   // A failed build leaves the previously deployed Pages site intact.
   console.error(`Could not generate the community snapshot: ${error.message}`)
