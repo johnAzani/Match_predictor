@@ -169,7 +169,7 @@ describe('result and estimated bet tracking', () => {
     for (const [outcome, homeGoals, awayGoals] of [['draw', 1, 1], ['away', 0, 2]]) {
       const s = makeScenario()
       const data = structuredClone(s.verified)
-      const probabilities = outcome === 'draw' ? { home: 25, draw: 50, away: 25 } : { home: 25, draw: 20, away: 55 }
+      const probabilities = outcome === 'draw' ? { home: 18, draw: 63, away: 19 } : { home: 18, draw: 19, away: 63 }
       data.records[0].prediction = { ...data.records[0].prediction, pick: outcome, probabilities, probabilitiesExact: Object.fromEntries(Object.entries(probabilities).map(([key, value]) => [key, value / 100])) }
       const tracker = { ...s.tracker, data }
       const context = assessDailyData(s.feed, tracker, selectionTime.getTime())
@@ -180,6 +180,27 @@ describe('result and estimated bet tracking', () => {
       expect(assessSavedPick(pick, resultContext).state, outcome).toBe('correct')
       expect(estimatedBetResult(pick, assessSavedPick(pick, resultContext)).state, outcome).toBe('won')
     }
+  })
+
+  it('publishes nothing when the best match is below the confidence bar', () => {
+    const scenario = makeScenario()
+    const data = structuredClone(scenario.verified)
+    const probabilities = { home: 40, draw: 25, away: 35 }
+    data.records[0].prediction = { ...data.records[0].prediction, pick: 'home', probabilities, probabilitiesExact: { home: 0.4, draw: 0.25, away: 0.35 } }
+    const context = assessDailyData(scenario.feed, { ...scenario.tracker, data }, selectionTime.getTime())
+    const pick = chooseDailyPick(context, selectionTime.getTime())
+    // 40% is a coin-flip with a short price: no pick, and the reason says why.
+    expect(pick.state).toBe('empty')
+    expect(pick.reason).toContain('62%')
+    expect(pick.reason).toContain('no pick is published')
+  })
+
+  it('publishes the best match once it clears the bar', () => {
+    const scenario = makeScenario()
+    const data = structuredClone(scenario.verified)
+    data.records[0].prediction = { ...data.records[0].prediction, pick: 'home', probabilities: { home: 64, draw: 20, away: 16 }, probabilitiesExact: { home: 0.64, draw: 0.2, away: 0.16 } }
+    const context = assessDailyData(scenario.feed, { ...scenario.tracker, data }, selectionTime.getTime())
+    expect(chooseDailyPick(context, selectionTime.getTime()).state).toBe('ready')
   })
 
   it('does not use a result that appears to have been observed in the future', () => {
