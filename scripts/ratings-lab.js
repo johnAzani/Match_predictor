@@ -16,6 +16,27 @@ export const GRID = Object.freeze({
   rho: [0, -0.08],
 })
 
+// A finer search used by the tuning script, not by the published report.
+export function gridFor({ xi = [0.0015], rho = [0], ridge = [null], weights = [null] } = {}) {
+  const models = []
+  for (const decay of xi) for (const draw of rho) for (const prior of ridge) for (const weight of weights) {
+    models.push({
+      xi: decay, rho: draw, ridge: prior, weight,
+      id: `xi${decay}-rho${draw}-k${prior}${weight == null ? '' : `-w${weight}`}`,
+    })
+  }
+  return models
+}
+
+const blend = (first, second, weight) => {
+  const mix = (key) => weight * first[key] + (1 - weight) * second[key]
+  const home = mix('home')
+  const draw = mix('draw')
+  const away = mix('away')
+  const total = home + draw + away
+  return { home: home / total, draw: draw / total, away: away / total }
+}
+
 const logLoss = (probabilities, actual) => -Math.log(Math.min(1, Math.max(1e-12, probabilities[actual])))
 const brier = (probabilities, actual) => OUTCOMES.reduce(
   (total, key) => total + (probabilities[key] - Number(key === actual)) ** 2,
@@ -97,7 +118,11 @@ function paired(rows, key) {
 
 export function walkForward(matches, grid = GRID) {
   const configs = []
-  for (const xi of grid.xi) for (const rho of grid.rho) configs.push({ xi, rho, id: `xi${xi}-rho${rho}`, rows: [] })
+  if (Array.isArray(grid)) {
+    for (const model of grid) configs.push({ ...model, rows: [] })
+  } else {
+    for (const xi of grid.xi) for (const rho of grid.rho) configs.push({ xi, rho, id: `xi${xi}-rho${rho}`, rows: [] })
+  }
 
   for (let start = 0; start < matches.length; start += BUCKET) {
     const past = matches.slice(0, start)
@@ -107,20 +132,30 @@ export function walkForward(matches, grid = GRID) {
     // rarely cross leagues, so pooling them is what makes a sparse league
     // fittable at all, while the per-league level keeps the goal rates honest.
     const fits = new Map()
-    for (const xi of grid.xi) fits.set(xi, fitRatings(past, { ...DEFAULT_FIT, xi }))
+    for (const config of configs) {
+      const key = `${config.xi}|${config.ridge ?? 'default'}`
+      if (fits.has(key)) continue
+      const options = { ...DEFAULT_FIT, xi: config.xi }
+      if (config.ridge != null) options.ridge = config.ridge
+      fits.set(key, fitRatings(past, options))
+    }
 
     for (const match of bucket) {
       const home = averagesFromHistory(past, match.home)
       const away = averagesFromHistory(past, match.away)
       if (!home || !away) continue
       const baselinePrediction = predictWithModel({ home, away, hasEnoughData: true }, {})
-      const row = { actual: outcomeKey(match), baseline: baselinePrediction.probabilitiesExact }
+      const row = { date: match.date, actual: outcomeKey(match), baseline: baselinePrediction.probabilitiesExact }
       let scored = false
       for (const config of configs) {
-        const fit = fits.get(config.xi)
+        const fit = fits.get(`${config.xi}|${config.ridge ?? 'default'}`)
         const prediction = ratingsProbabilities(fit, match.home, match.away, { rho: config.rho, league: match.league })
         if (!prediction) continue
-        row[config.id] = prediction.probabilitiesExact
+        // A blend of the two models is the honest third option: averaging two
+        // imperfect estimates usually beats either one, and it costs nothing.
+        row[config.id] = config.weight == null
+          ? prediction.probabilitiesExact
+          : blend(prediction.probabilitiesExact, row.baseline, config.weight)
         scored = true
       }
       if (scored) for (const config of configs) if (row[config.id]) config.rows.push(row)
@@ -128,9 +163,25 @@ export function walkForward(matches, grid = GRID) {
   }
 
   const baseline = metrics(configs[0]?.rows ?? [], 'baseline')
+  // A time split, not a random one: settings are chosen on the earlier matches
+  // and then have to hold up on the later ones. Tuning and testing on the same
+  // fixtures is how a backtest lies to its author.
+  const dates = (configs[0]?.rows ?? []).map((row) => row.date).sort()
+  const cut = dates.length ? dates[Math.floor(dates.length * 0.7)] : null
   const results = configs.map((config) => {
     const scored = metrics(config.rows, config.id)
     const comparison = paired(config.rows, config.id)
+    const train = cut ? config.rows.filter((row) => row.date < cut) : []
+    const test = cut ? config.rows.filter((row) => row.date >= cut) : []
+    const segment = (rows) => (rows.length
+      ? {
+        count: rows.length,
+        logLoss: metrics(rows, config.id).logLoss,
+        baselineLogLoss: metrics(rows, 'baseline').logLoss,
+        deltaBrier: paired(rows, config.id).meanDelta,
+        z: paired(rows, config.id).z,
+      }
+      : null)
     return {
       id: config.id,
       xi: config.xi,
@@ -139,11 +190,28 @@ export function walkForward(matches, grid = GRID) {
       deltaBrier: comparison.meanDelta,
       deltaLogLoss: scored.logLoss !== null && baseline.logLoss !== null ? scored.logLoss - baseline.logLoss : null,
       z: comparison.z,
+      train: segment(train),
+      test: segment(test),
     }
   }).sort((a, b) => a.logLoss - b.logLoss)
 
+  // What happens to the hit rate if only confident picks are published? This is
+  // a decision rule, not a model change: it says nothing about the price.
+  const thresholds = [0.4, 0.5, 0.55, 0.6, 0.65, 0.7].map((threshold) => {
+    const picked = (configs[0]?.rows ?? []).filter((row) => Math.max(...Object.values(row.baseline)) >= threshold)
+    const wins = picked.filter((row) => pickOf(row.baseline) === row.actual).length
+    return {
+      threshold,
+      count: picked.length,
+      hitRate: picked.length ? wins / picked.length : null,
+      share: configs[0]?.rows?.length ? picked.length / configs[0].rows.length : null,
+    }
+  })
+
   return {
     fixtures: matches.length,
+    splitDate: cut,
+    thresholds,
     evaluated: results[0]?.count ?? 0,
     baseline,
     rankings: results,
