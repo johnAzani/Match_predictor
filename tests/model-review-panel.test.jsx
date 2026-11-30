@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import ModelReview from '../src/components/ModelReview.jsx'
+import { CHALLENGERS } from '../src/lib/modelReview.js'
 
 const recordedAt = '2026-10-29T12:00:00.000Z'
 const verifiedAt = '2026-10-30T06:17:00.000Z'
@@ -64,7 +65,10 @@ describe('model review panel', () => {
     const table = screen.getByRole('table', { name: /Alternative model settings/i })
     expect(within(table).getByRole('rowheader', { name: /No home edge/ })).toBeInTheDocument()
     expect(within(table).getByRole('rowheader', { name: /Heavier form weight/ })).toBeInTheDocument()
-    expect(within(table).getAllByText(/INSIDE NOISE|BEATS PUBLISHED|WORSE/).length).toBe(4)
+    // Every challenger is published with a verdict; the structural ones are new.
+    expect(within(table).getAllByRole('rowheader', { name: /League-relative ratings/ }).length).toBeGreaterThan(0)
+    expect(within(table).getAllByRole('rowheader', { name: /Ratings \+ draw correction/ }).length).toBeGreaterThan(0)
+    expect(within(table).getAllByText(/INSIDE NOISE|BEATS PUBLISHED|WORSE/).length).toBe(CHALLENGERS.length)
     expect(screen.getByText(/Promotion needs 100\+ scored picks/)).toBeInTheDocument()
   })
 

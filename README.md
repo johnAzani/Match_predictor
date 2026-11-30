@@ -82,6 +82,10 @@ It reports three things. First, the champion's own scores — accuracy, multicla
 
 Shadow models are counterfactuals, never forecasts. The published pick is not rewritten and no alternative probability set is added to the ledger.
 
+Two of the challengers are not knob-twiddling but different ideas about the game. **League-relative ratings** price a team by its attack and defence against the league mean, shrunk towards that mean by the number of games played — seven games of scoring is not a season, and shrinkage stops it being priced as one. The **Dixon–Coles draw correction** tilts the 0-0, 1-0, 0-1 and 1-1 cells, because independent Poisson systematically makes draws too cheap. Both are off in the published model until the evidence gate clears.
+
+Alongside the panel there is a wider search: [`scripts/model-lab.js`](scripts/model-lab.js) re-scores the whole ledger over a coarse grid of shrinkage, draw correction, home edge and form weight — 200 settings — and writes the ranking to [`reports/model-lab.json`](reports/model-lab.json). The grid is deliberately coarse and mirrors the away edge on the home edge, because a fine grid on a few hundred matches fits noise and then reports that noise as an improvement. The report is refreshed from the confirmed ledger after every deployment, and a setting only leaves the lab if it beats the baseline by more than two standard errors paired on the same matches.
+
 ### The ticket
 
 **The ticket** panel records the selections published here in advance, rather than only the model's single. They live in [`picks/tickets.json`](picks/tickets.json) and are committed **before kick-off**, so the commit history is the timestamp: a selection cannot be quietly added, edited or deleted after the match. Each entry stores the match date, both clubs, the market, the model probability that produced it and the price it needs to be worth playing.

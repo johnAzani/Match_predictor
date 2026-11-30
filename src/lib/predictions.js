@@ -6,7 +6,16 @@ export function formPoints(form) {
 
 // The published model. The model review re-runs these knobs against the
 // recorded ledger, so a change has to be measured before it is promoted.
-export const DEFAULT_MODEL = Object.freeze({ homeAdvantage: 1.1, awayAdvantage: 0.94, formWeight: 0.2 })
+export const DEFAULT_MODEL = Object.freeze({
+  homeAdvantage: 1.1,
+  awayAdvantage: 0.94,
+  formWeight: 0.2,
+  // Off by default: with these at rest the published model behaves exactly as it
+  // always has. Turning them on is a measurable change, never a silent one.
+  leagueBaseline: false,
+  shrinkage: 0,
+  rho: 0,
+})
 
 // The inputs are simple per-match averages, not real-time statistics.
 // Form weight 0.2 adjusts a team's estimated scoring rate by at most +/- 10%.
@@ -40,10 +49,58 @@ export function hasPredictionData(fixture) {
   )
 }
 
+// Goals per team per game for the four numbers on the card, used as the league
+// mean the ratings are measured against.
+function leagueMeanGoals(home, away) {
+  const mean = (home.goalsFor + home.goalsAgainst + away.goalsFor + away.goalsAgainst) / 8
+  return Number.isFinite(mean) && mean > 0.3 ? mean : 1.35
+}
+
+// Attack and defence relative to the league mean, shrunk towards that mean by
+// the number of games played. A team seven games into a season has not proved a
+// scoring rate; shrinkage is what stops a small sample from being priced as if
+// it were a season.
+function ratingGoals(fixture, params) {
+  const { homeAdvantage, awayAdvantage, formWeight, shrinkage } = params
+  const league = leagueMeanGoals(fixture.home, fixture.away)
+  const pull = (team, value) => {
+    const games = Number.isFinite(team.sampleSize) ? team.sampleSize : (team.form?.length ?? 0)
+    if (!shrinkage || !games) return value
+    return (value * games + league * shrinkage) / (games + shrinkage)
+  }
+  const rating = (team) => ({
+    attack: pull(team, team.goalsFor) / league,
+    defence: pull(team, team.goalsAgainst) / league,
+  })
+  const home = rating(fixture.home)
+  const away = rating(fixture.away)
+  const formMultiplier = (team) => 0.9 + (formPoints(team.form) / (team.form.length * 3 || 1)) * formWeight
+  return [
+    clamp(league * homeAdvantage * home.attack * away.defence * formMultiplier(fixture.home), 0.2, 3.8),
+    clamp(league * awayAdvantage * away.attack * home.defence * formMultiplier(fixture.away), 0.2, 3.8),
+  ]
+}
+
+// Dixon–Coles: independent Poisson gets the low scores wrong, so draws are
+// systematically underpriced. Rho tilts the 0-0, 1-0, 0-1 and 1-1 cells.
+function lowScoreWeight(home, away, homeRate, awayRate, rho) {
+  if (!rho) return 1
+  if (home === 0 && away === 0) return 1 - homeRate * awayRate * rho
+  if (home === 0 && away === 1) return 1 + homeRate * rho
+  if (home === 1 && away === 0) return 1 + awayRate * rho
+  if (home === 1 && away === 1) return 1 - rho
+  return 1
+}
+
 export function predictWithModel(fixture, model) {
-  const { homeAdvantage, awayAdvantage, formWeight } = { ...DEFAULT_MODEL, ...model }
-  const homeGoals = expectedGoals(fixture.home, fixture.away, homeAdvantage, formWeight)
-  const awayGoals = expectedGoals(fixture.away, fixture.home, awayAdvantage, formWeight)
+  const params = { ...DEFAULT_MODEL, ...model }
+  const { homeAdvantage, awayAdvantage, formWeight, rho, leagueBaseline, shrinkage } = params
+  const [homeGoals, awayGoals] = leagueBaseline || shrinkage > 0
+    ? ratingGoals(fixture, params)
+    : [
+      expectedGoals(fixture.home, fixture.away, homeAdvantage, formWeight),
+      expectedGoals(fixture.away, fixture.home, awayAdvantage, formWeight),
+    ]
   const homeScores = poissonSeries(homeGoals)
   const awayScores = poissonSeries(awayGoals)
   const outcomes = [0, 0, 0]
@@ -52,7 +109,7 @@ export function predictWithModel(fixture, model) {
 
   homeScores.forEach((homeProbability, home) => {
     awayScores.forEach((awayProbability, away) => {
-      const probability = homeProbability * awayProbability
+      const probability = homeProbability * awayProbability * lowScoreWeight(home, away, homeGoals, awayGoals, rho)
       total += probability
       outcomes[home > away ? 0 : home === away ? 1 : 2] += probability
       if (probability > likelyScore.probability) likelyScore = { home, away, probability }
