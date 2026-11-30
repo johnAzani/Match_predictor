@@ -200,6 +200,9 @@ jobs:
         continue-on-error: true
         run: node scripts/ratings-lab.js
         env:
+          # The ledger, not the snapshot: published and verified, with results.
+          TRACK_RECORD_PATH: backup-build/track-record.json
+          SNAPSHOT_PATH: snapshot-build/matchday.json
           MATCHDAY_PATH: snapshot-build/matchday.json
           RATINGS_LAB_OUT: reports/ratings-lab.json
       - name: Commit the model lab reports

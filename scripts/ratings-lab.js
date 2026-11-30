@@ -24,6 +24,29 @@ const brier = (probabilities, actual) => OUTCOMES.reduce(
 const outcomeKey = (result) => (result.homeGoals > result.awayGoals ? 'home' : result.homeGoals === result.awayGoals ? 'draw' : 'away')
 const pickOf = (probabilities) => OUTCOMES.reduce((best, key) => (probabilities[key] > probabilities[best] ? key : best), 'home')
 
+// The ledger is the better source: it holds every published forecast with its
+// result and date. The snapshot only carries fixtures still to be played.
+export function ledgerMatches(tracker) {
+  return (tracker?.records ?? [])
+    .filter((record) => record?.result && !record.excludedReason && record.home?.name && record.away?.name &&
+      Number.isFinite(record.result.homeGoals) && Number.isFinite(record.result.awayGoals))
+    .map((record) => {
+      const date = record.result.date ?? record.latestKickoff?.date
+      return {
+        id: record.id,
+        league: record.league?.id ?? 'all',
+        date,
+        ms: Date.parse(`${date}T12:00:00Z`),
+        home: record.home.name,
+        away: record.away.name,
+        homeGoals: record.result.homeGoals,
+        awayGoals: record.result.awayGoals,
+      }
+    })
+    .filter((match) => Number.isFinite(match.ms))
+    .sort((a, b) => a.ms - b.ms || String(a.id).localeCompare(String(b.id)))
+}
+
 export function completedFixtures(feed) {
   const fixtures = Array.isArray(feed) ? feed : (feed?.fixtures ?? [])
   return fixtures
@@ -103,7 +126,7 @@ export function walkForward(matches, grid = GRID) {
       let scored = false
       for (const config of configs) {
         const fit = fits.get(config.xi).get(match.league)
-        const prediction = ratingsProbabilities(fit, match.home, match.away, { rho: config.rho })
+        const prediction = ratingsProbabilities(fit, match.home, match.away, { rho: config.rho, league: match.league })
         if (!prediction) continue
         row[config.id] = prediction.probabilitiesExact
         scored = true
@@ -156,18 +179,32 @@ function markdown(report) {
   return `${lines.join('\n')}\n`
 }
 
-async function main() {
-  const path = process.env.MATCHDAY_PATH ?? 'public/data/matchday.json'
-  const target = resolve(process.env.RATINGS_LAB_OUT ?? 'reports/ratings-lab.json')
-  let feed
+async function readJson(path) {
   try {
-    feed = JSON.parse(await readFile(path, 'utf8'))
-  } catch (error) {
-    console.error(`No snapshot at ${path}: ${error.message}`)
+    return JSON.parse(await readFile(path, 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+async function main() {
+  const ledgerPath = process.env.TRACK_RECORD_PATH ?? 'public/data/track-record.json'
+  const snapshotPath = process.env.MATCHDAY_PATH ?? 'public/data/matchday.json'
+  const target = resolve(process.env.RATINGS_LAB_OUT ?? 'reports/ratings-lab.json')
+  // The ledger first: it is the published, verified record. The snapshot is the
+  // fallback, and only ever holds fixtures that have not been played.
+  let source = ledgerPath
+  let matches = ledgerMatches(await readJson(ledgerPath))
+  if (matches.length < 60) {
+    source = snapshotPath
+    matches = completedFixtures(await readJson(snapshotPath))
+  }
+  if (!matches.length) {
+    console.error('No completed matches in the ledger or the snapshot.')
     process.exitCode = 1
     return
   }
-  const report = { source: path, ...walkForward(completedFixtures(feed)) }
+  const report = { source, ...walkForward(matches) }
   await mkdir(dirname(target), { recursive: true })
   await writeFile(target, `${JSON.stringify(report, null, 2)}\n`)
   const summary = markdown(report)
