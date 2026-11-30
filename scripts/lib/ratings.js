@@ -51,8 +51,17 @@ export function fitRatings(matches, options = {}) {
   }
   const values = () => [...teams.values()]
 
-  const goalMean = rows.reduce((total, row) => total + row.homeGoals + row.awayGoals, 0) / (2 * rows.length)
-  let mu = Math.log(Math.max(0.3, goalMean / 2))
+  // One goal level per competition: leagues do not score at the same rate, and
+  // a single pooled mean would price Serie A against the Bundesliga's goals.
+  const leagues = new Map()
+  for (const row of rows) {
+    const key = row.league ?? 'all'
+    const entry = leagues.get(key) ?? { matches: 0, goals: 0 }
+    entry.matches += 1
+    entry.goals += row.homeGoals + row.awayGoals
+    leagues.set(key, entry)
+  }
+  const level = new Map([...leagues].map(([key, entry]) => [key, Math.log(Math.max(0.3, entry.goals / (2 * entry.matches)))]))
   let gamma = 0.2
   const guard = (value) => clamp(value, 0.05, 7)
 
@@ -68,15 +77,19 @@ export function fitRatings(matches, options = {}) {
       if (!tally.has(name)) tally.set(name, { scored: 0, conceded: 0, expectedScored: 0, expectedConceded: 0 })
       return tally.get(name)
     }
-    let observedTotal = 0
-    let expectedTotal = 0
     let observedHome = 0
     let expectedHome = 0
+    const leagueObserved = new Map()
+    const leagueExpected = new Map()
     for (const row of rows) {
       const home = team(row.home)
       const away = team(row.away)
+      const mu = level.get(row.league ?? 'all')
       const homeRate = guard(Math.exp(mu + gamma + home.attack + away.defence))
       const awayRate = guard(Math.exp(mu + away.attack + home.defence))
+      const key = row.league ?? 'all'
+      leagueObserved.set(key, (leagueObserved.get(key) ?? 0) + row.weight * (row.homeGoals + row.awayGoals))
+      leagueExpected.set(key, (leagueExpected.get(key) ?? 0) + row.weight * (homeRate + awayRate))
       const homeLine = entry(row.home)
       const awayLine = entry(row.away)
       homeLine.scored += row.weight * row.homeGoals
@@ -87,13 +100,13 @@ export function fitRatings(matches, options = {}) {
       awayLine.conceded += row.weight * row.homeGoals
       awayLine.expectedScored += row.weight * awayRate
       awayLine.expectedConceded += row.weight * homeRate
-      observedTotal += row.weight * (row.homeGoals + row.awayGoals)
-      expectedTotal += row.weight * (homeRate + awayRate)
       observedHome += row.weight * row.homeGoals
       expectedHome += row.weight * homeRate
     }
     const ratio = (observed, expected) => Math.log((observed + 1) / (expected + 1))
-    mu += step * ratio(observedTotal, expectedTotal)
+    for (const [key, entry] of level) {
+      level.set(key, entry + step * ratio(leagueObserved.get(key) ?? 0, leagueExpected.get(key) ?? 0))
+    }
     gamma += step * ratio(observedHome, expectedHome)
     for (const [name, line] of tally) {
       const club = teams.get(name)
@@ -112,19 +125,25 @@ export function fitRatings(matches, options = {}) {
       club.attack -= meanAttack
       club.defence -= meanDefence
     }
-    mu += meanAttack + meanDefence
+    for (const [key, entry] of level) level.set(key, entry + meanAttack + meanDefence)
   }
 
-  return { ready: true, matches: rows.length, teams, mu, gamma, rho, xi }
+  return { ready: true, matches: rows.length, teams, level, gamma, rho, xi }
 }
 
-export function ratingsProbabilities(fit, home, away, { rho = fit.rho } = {}) {
+export function ratingsProbabilities(fit, home, away, { rho = fit.rho, league = 'all' } = {}) {
   if (!fit?.ready) return null
   const homeRating = fit.teams.get(home)
   const awayRating = fit.teams.get(away)
-  if (!homeRating || !awayRating) return null
-  const homeRate = clamp(Math.exp(fit.mu + fit.gamma + homeRating.attack + awayRating.defence), 0.2, 3.8)
-  const awayRate = clamp(Math.exp(fit.mu + awayRating.attack + homeRating.defence), 0.2, 3.8)
+  // An unknown competition falls back to the average level rather than refusing
+  // to price the match at all.
+  const levels = [...fit.level.values()]
+  const mu = fit.level.get(league) ?? fit.level.get('all') ?? (levels.length
+    ? levels.reduce((total, value) => total + value, 0) / levels.length
+    : NaN)
+  if (!homeRating || !awayRating || !Number.isFinite(mu)) return null
+  const homeRate = clamp(Math.exp(mu + fit.gamma + homeRating.attack + awayRating.defence), 0.2, 3.8)
+  const awayRate = clamp(Math.exp(mu + awayRating.attack + homeRating.defence), 0.2, 3.8)
   const { probabilitiesExact } = outcomeProbabilities(homeRate, awayRate, { rho })
   return { probabilitiesExact, expectedGoals: { home: homeRate, away: awayRate } }
 }

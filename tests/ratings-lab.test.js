@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { averagesFromHistory, fitRatings, ratingsProbabilities } from '../scripts/lib/ratings.js'
-import { completedFixtures, walkForward } from '../scripts/ratings-lab.js'
+import { completedFixtures, ledgerMatches, walkForward } from '../scripts/ratings-lab.js'
 
 // Deterministic randomness: a test that passes on Tuesdays only is worse than no
 // test at all.
@@ -105,6 +105,21 @@ describe('history-only averages', () => {
 
   it('will not price a club with almost no history', () => {
     expect(averagesFromHistory([{ ms: 1, home: 'A', away: 'B', homeGoals: 1, awayGoals: 0 }], 'A')).toBeNull()
+  })
+})
+
+describe('ledger source', () => {
+  it('reads settled, published records and ignores the rest', () => {
+    const matches = ledgerMatches({
+      records: [
+        { id: 'a', league: { id: 'serie-a' }, home: { name: 'Roma' }, away: { name: 'Monza' }, latestKickoff: { date: '2026-11-29' }, result: { date: '2026-11-29', homeGoals: 2, awayGoals: 0 } },
+        { id: 'b', league: { id: 'serie-a' }, home: { name: 'Napoli' }, away: { name: 'Lazio' }, latestKickoff: { date: '2026-11-28' }, result: { date: '2026-11-28', homeGoals: 1, awayGoals: 1 } },
+        { id: 'c', league: { id: 'serie-a' }, home: { name: 'Como' }, away: { name: 'Juve' }, latestKickoff: { date: '2026-12-05' }, result: null },
+        { id: 'd', league: { id: 'serie-a' }, home: { name: 'Lecce' }, away: { name: 'Atalanta' }, latestKickoff: { date: '2026-12-01' }, result: { date: '2026-12-01', homeGoals: 0, awayGoals: 2 }, excludedReason: 'late kick-off change' },
+      ],
+    })
+    expect(matches.map((match) => match.id)).toEqual(['b', 'a'])
+    expect(matches[1].league).toBe('serie-a')
   })
 })
 
