@@ -1,61 +1,156 @@
 {
-  "source": "backup-build/track-record.json",
-  "fixtures": 153,
-  "evaluated": 0,
+  "source": "public/data/history.json",
+  "fixtures": 1852,
+  "splitDate": "2026-04-22",
+  "thresholds": [
+    {
+      "threshold": 0.4,
+      "count": 1260,
+      "hitRate": 0.5357142857142857,
+      "share": 0.8394403730846103
+    },
+    {
+      "threshold": 0.5,
+      "count": 581,
+      "hitRate": 0.6333907056798623,
+      "share": 0.3870752831445703
+    },
+    {
+      "threshold": 0.55,
+      "count": 323,
+      "hitRate": 0.6842105263157895,
+      "share": 0.21518987341772153
+    },
+    {
+      "threshold": 0.6,
+      "count": 170,
+      "hitRate": 0.711764705882353,
+      "share": 0.11325782811459027
+    },
+    {
+      "threshold": 0.65,
+      "count": 92,
+      "hitRate": 0.7608695652173914,
+      "share": 0.06129247168554297
+    },
+    {
+      "threshold": 0.7,
+      "count": 50,
+      "hitRate": 0.78,
+      "share": 0.033311125916055964
+    }
+  ],
+  "evaluated": 1501,
   "baseline": {
-    "count": 0,
-    "logLoss": null,
-    "brier": null,
-    "accuracy": null
+    "count": 1501,
+    "logLoss": 1.0101304993931726,
+    "brier": 0.6037976829132319,
+    "accuracy": 0.5096602265156562
   },
   "rankings": [
     {
       "id": "xi0.0015-rho0",
       "xi": 0.0015,
       "rho": 0,
-      "count": 0,
-      "logLoss": null,
-      "brier": null,
-      "accuracy": null,
-      "deltaBrier": null,
-      "deltaLogLoss": null,
-      "z": null
-    },
-    {
-      "id": "xi0.0015-rho-0.08",
-      "xi": 0.0015,
-      "rho": -0.08,
-      "count": 0,
-      "logLoss": null,
-      "brier": null,
-      "accuracy": null,
-      "deltaBrier": null,
-      "deltaLogLoss": null,
-      "z": null
+      "count": 1501,
+      "logLoss": 1.0142796143864026,
+      "brier": 0.6059206681000683,
+      "accuracy": 0.5043304463690873,
+      "deltaBrier": 0.0021229851868368003,
+      "deltaLogLoss": 0.0041491149932300075,
+      "z": 0.7379969810044237,
+      "train": {
+        "count": 1048,
+        "logLoss": 1.0145899398609748,
+        "baselineLogLoss": 1.0116390859486515,
+        "deltaBrier": 0.0021930149712553063,
+        "z": 0.6406425312906815
+      },
+      "test": {
+        "count": 453,
+        "logLoss": 1.01356168701918,
+        "baselineLogLoss": 1.0066404360153758,
+        "deltaBrier": 0.0019609736767471912,
+        "z": 0.36926779527606035
+      }
     },
     {
       "id": "xi0.003-rho0",
       "xi": 0.003,
       "rho": 0,
-      "count": 0,
-      "logLoss": null,
-      "brier": null,
-      "accuracy": null,
-      "deltaBrier": null,
-      "deltaLogLoss": null,
-      "z": null
+      "count": 1501,
+      "logLoss": 1.0145018597715683,
+      "brier": 0.6060949660712645,
+      "accuracy": 0.5076615589606929,
+      "deltaBrier": 0.002297283158032557,
+      "deltaLogLoss": 0.0043713603783956945,
+      "z": 0.7974825779799852,
+      "train": {
+        "count": 1048,
+        "logLoss": 1.0143529612133504,
+        "baselineLogLoss": 1.0116390859486515,
+        "deltaBrier": 0.0020939959940094294,
+        "z": 0.6151526599727268
+      },
+      "test": {
+        "count": 453,
+        "logLoss": 1.0148463314912408,
+        "baselineLogLoss": 1.0066404360153758,
+        "deltaBrier": 0.0027675810562582375,
+        "z": 0.5125859922568995
+      }
+    },
+    {
+      "id": "xi0.0015-rho-0.08",
+      "xi": 0.0015,
+      "rho": -0.08,
+      "count": 1501,
+      "logLoss": 1.014582391229397,
+      "brier": 0.6058848550892364,
+      "accuracy": 0.5003331112591606,
+      "deltaBrier": 0.002087172176004137,
+      "deltaLogLoss": 0.004451891836224409,
+      "z": 0.7271541032262245,
+      "train": {
+        "count": 1048,
+        "logLoss": 1.0147584441504738,
+        "baselineLogLoss": 1.0116390859486515,
+        "deltaBrier": 0.002154307866576929,
+        "z": 0.6328528281640189
+      },
+      "test": {
+        "count": 453,
+        "logLoss": 1.014175098820374,
+        "baselineLogLoss": 1.0066404360153758,
+        "deltaBrier": 0.0019318560530013043,
+        "z": 0.3618997692129436
+      }
     },
     {
       "id": "xi0.003-rho-0.08",
       "xi": 0.003,
       "rho": -0.08,
-      "count": 0,
-      "logLoss": null,
-      "brier": null,
-      "accuracy": null,
-      "deltaBrier": null,
-      "deltaLogLoss": null,
-      "z": null
+      "count": 1501,
+      "logLoss": 1.0147970367492463,
+      "brier": 0.6060451518130062,
+      "accuracy": 0.5016655562958028,
+      "deltaBrier": 0.0022474688997741995,
+      "deltaLogLoss": 0.004666537356073697,
+      "z": 0.7821240292092083,
+      "train": {
+        "count": 1048,
+        "logLoss": 1.0145029950911726,
+        "baselineLogLoss": 1.0116390859486515,
+        "deltaBrier": 0.0020475431316054607,
+        "z": 0.6050602124573324
+      },
+      "test": {
+        "count": 453,
+        "logLoss": 1.0154772920641757,
+        "baselineLogLoss": 1.0066404360153758,
+        "deltaBrier": 0.0027099903237054186,
+        "z": 0.49955498313119534
+      }
     }
   ],
   "promotionWorthy": 0
