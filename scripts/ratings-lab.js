@@ -179,14 +179,39 @@ async function readJson(path) {
   }
 }
 
+// The settled history the published snapshot was built from: thousands of real
+// results, which is what a walk-forward comparison needs. The ledger is the
+// fallback because it only holds the fixtures that were published here.
+export function historyMatches(history) {
+  return (history?.results ?? [])
+    .filter((result) => result?.home && result?.away && Number.isFinite(result.homeGoals) && Number.isFinite(result.awayGoals))
+    .map((result) => ({
+      id: `${result.date}-${result.home}-${result.away}`,
+      league: result.league ?? 'all',
+      date: result.date,
+      ms: Date.parse(`${result.date}T12:00:00Z`),
+      home: result.home,
+      away: result.away,
+      homeGoals: result.homeGoals,
+      awayGoals: result.awayGoals,
+    }))
+    .filter((match) => Number.isFinite(match.ms))
+    .sort((a, b) => a.ms - b.ms || a.id.localeCompare(b.id))
+}
+
 async function main() {
+  const historyPath = process.env.HISTORY_PATH ?? 'public/data/history.json'
   const ledgerPath = process.env.TRACK_RECORD_PATH ?? 'public/data/track-record.json'
   const snapshotPath = process.env.MATCHDAY_PATH ?? 'public/data/matchday.json'
   const target = resolve(process.env.RATINGS_LAB_OUT ?? 'reports/ratings-lab.json')
-  // The ledger first: it is the published, verified record. The snapshot is the
-  // fallback, and only ever holds fixtures that have not been played.
-  let source = ledgerPath
-  let matches = ledgerMatches(await readJson(ledgerPath))
+  // History first (thousands of results), then the ledger (hundreds), then the
+  // snapshot (which only holds fixtures that have not been played).
+  let source = historyPath
+  let matches = historyMatches(await readJson(historyPath))
+  if (matches.length < 200) {
+    source = ledgerPath
+    matches = ledgerMatches(await readJson(ledgerPath))
+  }
   if (matches.length < 60) {
     source = snapshotPath
     matches = completedFixtures(await readJson(snapshotPath))

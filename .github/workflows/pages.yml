@@ -58,6 +58,22 @@ jobs:
           # backup or any browser bundle.
           MATCHDAY_SOURCE: five-dollar
           FIVE_DOLLAR_API_KEY: ${{ secrets.FIVE_DOLLAR_API_KEY }}
+      # Walk-forward over the settled history the snapshot was built from: every
+      # fixture priced from the matches before it.
+      - name: Compare fitted ratings against the published model
+        continue-on-error: true
+        run: node scripts/ratings-lab.js
+        env:
+          HISTORY_PATH: public/data/history.json
+          TRACK_RECORD_PATH: public/data/track-record.json
+          RATINGS_LAB_OUT: reports/ratings-lab.json
+      - name: Save the ratings comparison for the commit job
+        uses: actions/upload-artifact@v7
+        with:
+          name: ratings-lab
+          path: reports/ratings-lab.json
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Check community snapshot health
         id: source_health
         run: node scripts/assess-snapshot.js
@@ -179,8 +195,9 @@ jobs:
           path: backup-build
       - uses: actions/download-artifact@v8
         with:
-          name: matchday-snapshot
-          path: snapshot-build
+          name: ratings-lab
+          path: reports
+        continue-on-error: true
       - name: Verify the published ledger and save a release backup
         run: node --use-system-ca scripts/backup-published-ledger.js
         env:
@@ -194,17 +211,6 @@ jobs:
         env:
           TRACK_RECORD_PATH: backup-build/track-record.json
           MODEL_LAB_OUT: reports/model-lab.json
-      # Walk-forward: every fixture priced from the matches before it, so the
-      # fitted ratings are compared on fixtures neither model has seen.
-      - name: Compare fitted ratings against the published model
-        continue-on-error: true
-        run: node scripts/ratings-lab.js
-        env:
-          # The ledger, not the snapshot: published and verified, with results.
-          TRACK_RECORD_PATH: backup-build/track-record.json
-          SNAPSHOT_PATH: snapshot-build/matchday.json
-          MATCHDAY_PATH: snapshot-build/matchday.json
-          RATINGS_LAB_OUT: reports/ratings-lab.json
       - name: Commit the model lab reports
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
