@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { averagesFromHistory, fitRatings, ratingsProbabilities } from '../scripts/lib/ratings.js'
-import { completedFixtures, ledgerMatches, walkForward } from '../scripts/ratings-lab.js'
+import { completedFixtures, historyMatches, ledgerMatches, walkForward } from '../scripts/ratings-lab.js'
 
 // Deterministic randomness: a test that passes on Tuesdays only is worse than no
 // test at all.
@@ -85,6 +85,20 @@ describe('fitted ratings', () => {
     const total = probabilitiesExact.home + probabilitiesExact.draw + probabilitiesExact.away
     expect(Number.isFinite(total)).toBe(true)
     expect(total).toBeCloseTo(1, 10)
+  })
+})
+
+describe('history source', () => {
+  it('reads the settled history the snapshot was built from, oldest first', () => {
+    const matches = historyMatches({
+      results: [
+        { date: '2026-09-02', league: 'serie-a', home: 'Roma', away: 'Lazio', homeGoals: 1, awayGoals: 0 },
+        { date: '2026-09-01', league: 'serie-a', home: 'Inter', away: 'Milan', homeGoals: 2, awayGoals: 2 },
+        { date: '2026-09-03', league: 'serie-a', home: 'Napoli', away: 'Como', homeGoals: null, awayGoals: 1 },
+      ],
+    })
+    expect(matches.map((match) => match.home)).toEqual(['Inter', 'Roma'])
+    expect(matches[0].league).toBe('serie-a')
   })
 })
 

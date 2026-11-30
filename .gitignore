@@ -12,4 +12,5 @@ coverage/
 # Generated for GitHub Pages builds, not source data
 /public/data/matchday.json
 /public/data/track-record.json
+/public/data/history.json
 /public/data/*.tmp
