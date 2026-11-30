@@ -1,0 +1,62 @@
+{
+  "source": "snapshot-build/matchday.json",
+  "fixtures": 0,
+  "evaluated": 0,
+  "baseline": {
+    "count": 0,
+    "logLoss": null,
+    "brier": null,
+    "accuracy": null
+  },
+  "rankings": [
+    {
+      "id": "xi0.0015-rho0",
+      "xi": 0.0015,
+      "rho": 0,
+      "count": 0,
+      "logLoss": null,
+      "brier": null,
+      "accuracy": null,
+      "deltaBrier": null,
+      "deltaLogLoss": null,
+      "z": null
+    },
+    {
+      "id": "xi0.0015-rho-0.08",
+      "xi": 0.0015,
+      "rho": -0.08,
+      "count": 0,
+      "logLoss": null,
+      "brier": null,
+      "accuracy": null,
+      "deltaBrier": null,
+      "deltaLogLoss": null,
+      "z": null
+    },
+    {
+      "id": "xi0.003-rho0",
+      "xi": 0.003,
+      "rho": 0,
+      "count": 0,
+      "logLoss": null,
+      "brier": null,
+      "accuracy": null,
+      "deltaBrier": null,
+      "deltaLogLoss": null,
+      "z": null
+    },
+    {
+      "id": "xi0.003-rho-0.08",
+      "xi": 0.003,
+      "rho": -0.08,
+      "count": 0,
+      "logLoss": null,
+      "brier": null,
+      "accuracy": null,
+      "deltaBrier": null,
+      "deltaLogLoss": null,
+      "z": null
+    }
+  ],
+  "promotionWorthy": 0
+}
