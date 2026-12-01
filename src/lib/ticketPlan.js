@@ -13,6 +13,10 @@ export const LEAD_TIME = 45 * 60 * 1000
 // A week is the unit of the slip: one bookable ticket holding the best games
 // from Monday to Sunday, rather than a trickle of one-match days.
 export const MAX_SELECTIONS = 6
+
+// The lowest combined chance a published slip may carry. Below this, the slip is
+// a ticket you expect to lose, so the weakest legs are removed instead.
+export const MIN_SLIP_CHANCE = 0.2
 export const WINDOW_DAYS = 7
 
 const SIDES = ['home', 'draw', 'away']
@@ -194,6 +198,13 @@ export function planTicket({
       return true
     })
     .slice(0, maxSelections)
+  // A slip is only worth publishing if it has a real chance of landing. Six
+  // legs at 60% each is an 8% shot; dropping the weakest legs until the slip
+  // clears one-in-five is the difference between a long shot and a lottery
+  // ticket. Two legs is the floor: a single is not a slip.
+  while (chosen.length > 2 && chosen.reduce((chance, pick) => chance * pick.probability, 1) < MIN_SLIP_CHANCE) {
+    chosen.pop()
+  }
   if (!chosen.length) return null
 
   const selections = chosen.map((pick, index) => ({
