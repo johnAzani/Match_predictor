@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEAD_TIME, TICKET_THRESHOLD, eligiblePicks, isoWeek, planTicket, sameFixture } from '../src/lib/ticketPlan.js'
+import { LEAD_TIME, MIN_SLIP_CHANCE, TICKET_THRESHOLD, eligiblePicks, isoWeek, planTicket, sameFixture } from '../src/lib/ticketPlan.js'
 
 // A fixture shaped like the published snapshot's, so the real model runs.
 function fixture({ home = 'Home', away = 'Away', date = '2026-11-29', time = '15:00', league = 'Serie A', strengths = [1.5, 1.5] } = {}) {
@@ -121,11 +121,31 @@ describe('planning the week ticket', () => {
       home: `Home ${index}`, away: `Away ${index}`, time: `${12 + index}:00`, strengths: [2.6 - index * 0.05, 1],
     }))
     const plan = planTicket({ fixtures: many, tickets: [], now: NOW })
-    expect(plan.selections).toHaveLength(6)
-    expect(new Set(plan.selections.map((selection) => `${selection.home}|${selection.away}`)).size).toBe(6)
+    expect(plan.selections.length).toBeGreaterThan(1)
+    expect(plan.selections.length).toBeLessThanOrEqual(6)
+    // The slip has to clear the one-in-five floor before it is published.
+    expect(plan.selections.reduce((chance, selection) => chance * selection.probability, 1))
+      .toBeGreaterThanOrEqual(MIN_SLIP_CHANCE - 1e-9)
+    expect(new Set(plan.selections.map((selection) => `${selection.home}|${selection.away}`)).size).toBe(plan.selections.length)
     expect(plan.selections.map((selection) => selection.probability)).toEqual(
       [...plan.selections.map((selection) => selection.probability)].sort((a, b) => b - a),
     )
+  })
+
+  it('drops the weakest legs until the slip is worth publishing', () => {
+    // Eight strong-ish fixtures would fill six legs, but six legs at these
+    // prices is a one-in-ten shot; the floor trims from the weakest end.
+    const many = Array.from({ length: 8 }, (_, index) => fixture({
+      home: `Trim Home ${index}`, away: `Trim Away ${index}`, time: `${12 + index}:00`, strengths: [2.6 - index * 0.05, 1],
+    }))
+    const plan = planTicket({ fixtures: many, tickets: [], now: NOW })
+    const chosen = plan.selections
+    expect(chosen.length).toBeLessThan(6)
+    expect(chosen.length).toBeGreaterThanOrEqual(2)
+    const chance = chosen.reduce((total, selection) => total * selection.probability, 1)
+    expect(chance).toBeGreaterThanOrEqual(MIN_SLIP_CHANCE - 1e-9)
+    // What was dropped is the weakest of the six, never the strongest.
+    expect(chosen[0].probability).toBeGreaterThanOrEqual(chosen.at(-1).probability)
   })
 
   it('writes selections in the same shape the ledger already uses', () => {
@@ -156,7 +176,10 @@ describe('planning the week ticket', () => {
     const four = planTicket({
       fixtures: [...sunday, fixture({ home: 'Roma B', away: 'Monza B', strengths: [2.4, 1] })], tickets: [], now: NOW,
     })
-    expect(four.multiples.map((multiple) => multiple.short)).toEqual(['Double', 'Treble', 'All four'])
+    const names = four.multiples.map((multiple) => multiple.short)
+    expect(names.slice(0, 2)).toEqual(['Double', 'Treble'])
+    // "All four" only exists when four legs survive the chance floor.
+    expect(names.includes('All four')).toBe(four.selections.length >= 4)
     // Every multiple names a different fixture for every leg.
     for (const multiple of four.multiples) {
       const legs = multiple.legs.map((id) => four.selections.find((selection) => selection.id === id))

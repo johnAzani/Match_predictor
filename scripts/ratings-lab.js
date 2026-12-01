@@ -11,9 +11,13 @@ import { DEFAULT_FIT, averagesFromHistory, fitRatings, ratingsProbabilities } fr
 const OUTCOMES = ['home', 'draw', 'away']
 const BUCKET = 25
 
+// The published search: two decays, the draw correction on and off, and an
+// equal blend of the fitted ratings with the published model. The blend is
+// there because averaging two imperfect estimates reliably beats either.
 export const GRID = Object.freeze({
   xi: [0.0015, 0.003],
   rho: [0, -0.08],
+  weights: [null, 0.5],
 })
 
 // A finer search used by the tuning script, not by the published report.
@@ -116,7 +120,7 @@ function paired(rows, key) {
   return { meanDelta: mean, z: standardError > 0 ? mean / standardError : 0 }
 }
 
-export function walkForward(matches, grid = GRID) {
+export function walkForward(matches, grid = gridFor(GRID)) {
   const configs = []
   if (Array.isArray(grid)) {
     for (const model of grid) configs.push({ ...model, rows: [] })

@@ -191,7 +191,8 @@ describe('walk-forward comparison', () => {
     const report = walkForward(completedFixtures(feed))
     expect(report.evaluated).toBeGreaterThan(50)
     expect(report.baseline.logLoss).toBeGreaterThan(0)
-    expect(report.rankings).toHaveLength(4)
+    // Two decays × draw correction on/off × plain/blended.
+    expect(report.rankings).toHaveLength(8)
     for (const row of report.rankings) {
       expect(row.count).toBeGreaterThan(0)
       expect(Number.isFinite(row.logLoss)).toBe(true)
