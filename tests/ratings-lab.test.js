@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { averagesFromHistory, fitRatings, ratingsProbabilities } from '../scripts/lib/ratings.js'
-import { completedFixtures, historyMatches, ledgerMatches, walkForward } from '../scripts/ratings-lab.js'
+import { calibrate, completedFixtures, historyMatches, ledgerMatches, walkForward } from '../scripts/ratings-lab.js'
 
 // Deterministic randomness: a test that passes on Tuesdays only is worse than no
 // test at all.
@@ -200,5 +200,33 @@ describe('walk-forward comparison', () => {
     }
     // A setting that cannot be measured on two standard errors is never promoted.
     expect(report.promotionWorthy).toBe(report.rankings.filter((row) => row.z <= -2 && row.deltaLogLoss < 0).length)
+  })
+})
+
+describe('calibration', () => {
+  it('sharpens probabilities that are too flat, and only claims what it measured', () => {
+    // The model says 58% and the pick lands 70% of the time: the numbers are
+    // under-confident, so a temperature above one should score better.
+    const rows = Array.from({ length: 200 }, (_, index) => ({
+      date: index < 140 ? `2026-0${1 + (index % 3)}-01` : '2026-05-01',
+      actual: index % 10 < 7 ? 'home' : 'away',
+      baseline: { home: 0.58, draw: 0.25, away: 0.17 },
+    }))
+    const report = calibrate(rows, '2026-04-01')
+    expect(report.curve).toHaveLength(6)
+    expect(report.chosenAlpha).toBeGreaterThan(1)
+    expect(report.test.count).toBe(60)
+    expect(report.test.deltaLogLoss).toBeLessThan(0)
+  })
+
+  it('leaves a well-calibrated model alone', () => {
+    const rows = Array.from({ length: 200 }, (_, index) => ({
+      date: '2026-03-01',
+      actual: index % 10 < 5 ? 'home' : 'away',
+      baseline: { home: 0.5, draw: 0.1, away: 0.4 },
+    }))
+    const report = calibrate(rows, '2026-04-01')
+    expect(report.test).toBeNull()
+    expect(report.promotionWorthy).toBe(false)
   })
 })

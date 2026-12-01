@@ -120,6 +120,55 @@ function paired(rows, key) {
   return { meanDelta: mean, z: standardError > 0 ? mean / standardError : 0 }
 }
 
+// A temperature on the three probabilities. Alpha above one sharpens the
+// distribution, which changes no ordering: it only asks whether the published
+// numbers are as confident as the results say they should be.
+export const TEMPERATURES = Object.freeze([1, 1.05, 1.1, 1.15, 1.2, 1.3])
+
+export function temper(probabilities, alpha) {
+  if (alpha === 1) return { ...probabilities }
+  const powered = OUTCOMES.map((key) => Math.pow(Math.max(1e-9, probabilities[key]), alpha))
+  const total = powered.reduce((sum, value) => sum + value, 0)
+  return { home: powered[0] / total, draw: powered[1] / total, away: powered[2] / total }
+}
+
+// Chooses the temperature on the earlier matches, then reports it on the later
+// ones. The temperature is a calibration claim, so it is judged on log loss and
+// a paired Brier difference, never on the hit rate it does not change.
+export function calibrate(rows, splitDate) {
+  const score = (segment, alpha) => {
+    const calibrated = segment.map((row) => ({ ...row, calibrated: temper(row.baseline, alpha) }))
+    const scored = metrics(calibrated, 'calibrated')
+    const comparison = paired(calibrated, 'calibrated')
+    return { alpha, ...scored, deltaBrier: comparison.meanDelta, z: comparison.z }
+  }
+  const train = splitDate ? rows.filter((row) => row.date < splitDate) : rows
+  const test = splitDate ? rows.filter((row) => row.date >= splitDate) : []
+  const curve = TEMPERATURES.map((alpha) => score(rows, alpha))
+  const best = curve.reduce((current, candidate) => (candidate.logLoss < current.logLoss ? candidate : current))
+  const chosen = train.length ? TEMPERATURES.map((alpha) => score(train, alpha))
+    .reduce((current, candidate) => (candidate.logLoss < current.logLoss ? candidate : current)) : null
+  const heldOut = chosen && test.length ? score(test, chosen.alpha) : null
+  const plain = heldOut ? score(test, 1) : null
+  return {
+    curve,
+    best,
+    chosenAlpha: chosen?.alpha ?? null,
+    test: heldOut && plain
+      ? {
+        count: heldOut.count,
+        alpha: chosen.alpha,
+        logLoss: heldOut.logLoss,
+        baselineLogLoss: plain.logLoss,
+        deltaLogLoss: heldOut.logLoss - plain.logLoss,
+        z: heldOut.z,
+      }
+      : null,
+    // The same two-standard-error rule as every other challenger.
+    promotionWorthy: Boolean(heldOut && heldOut.z <= -2 && heldOut.logLoss < plain.logLoss),
+  }
+}
+
 export function walkForward(matches, grid = gridFor(GRID)) {
   const configs = []
   if (Array.isArray(grid)) {
@@ -215,6 +264,7 @@ export function walkForward(matches, grid = gridFor(GRID)) {
   return {
     fixtures: matches.length,
     splitDate: cut,
+    calibration: calibrate(configs[0]?.rows ?? [], cut),
     thresholds,
     evaluated: results[0]?.count ?? 0,
     baseline,
@@ -240,6 +290,13 @@ function markdown(report) {
     lines.push(`| decay ${row.xi} · rho ${row.rho} | ${row.logLoss.toFixed(4)} | ${row.brier.toFixed(4)} | ${row.deltaBrier >= 0 ? '+' : ''}${row.deltaBrier.toFixed(4)} | ${row.z.toFixed(1)} |`)
   }
   lines.push('', `${report.promotionWorthy} configurations beat the averages model by more than two standard errors.`)
+  const calibration = report.calibration
+  if (calibration?.best) {
+    const test = calibration.test
+    lines.push('', `Calibration: sharpening the published probabilities by ${calibration.best.alpha === 1 ? 'nothing' : calibration.best.alpha} scores log loss ${calibration.best.logLoss.toFixed(4)} (uncalibrated ${(calibration.curve[0]?.logLoss ?? 0).toFixed(4)}).`
+      + (test ? ` Chosen on the earlier matches and held out: ${test.deltaLogLoss >= 0 ? '+' : ''}${test.deltaLogLoss.toFixed(4)} log loss over ${test.count} fixtures (z ${test.z.toFixed(1)}).` : '')
+      + ` ${calibration.promotionWorthy ? 'It clears the promotion gate.' : 'It does not clear the promotion gate yet, so the published model is unchanged.'}`)
+  }
   return `${lines.join('\n')}\n`
 }
 
