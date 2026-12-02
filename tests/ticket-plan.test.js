@@ -73,7 +73,9 @@ describe('planning the week ticket', () => {
     expect(plan.label).toBe('Week of 23 Nov – 29 Nov 2026')
     expect(plan.generated).toBe(true)
     expect(plan.selectedAt).toBe(new Date(NOW).toISOString())
-    expect(plan.selections).toHaveLength(3)
+    // Three legs at 58–65% is a 22% slip, under the one-in-three floor, so the
+    // weakest is dropped rather than published.
+    expect(plan.selections).toHaveLength(2)
   })
 
   it('writes nothing while a slip is still to be played', () => {
@@ -123,7 +125,7 @@ describe('planning the week ticket', () => {
     const plan = planTicket({ fixtures: many, tickets: [], now: NOW })
     expect(plan.selections.length).toBeGreaterThan(1)
     expect(plan.selections.length).toBeLessThanOrEqual(6)
-    // The slip has to clear the one-in-five floor before it is published.
+    // The slip has to clear the one-in-three floor before it is published.
     expect(plan.selections.reduce((chance, selection) => chance * selection.probability, 1))
       .toBeGreaterThanOrEqual(MIN_SLIP_CHANCE - 1e-9)
     expect(new Set(plan.selections.map((selection) => `${selection.home}|${selection.away}`)).size).toBe(plan.selections.length)
@@ -169,17 +171,18 @@ describe('planning the week ticket', () => {
   })
 
   it('adds multiples only when there is more than one leg', () => {
-    const two = planTicket({ fixtures: sunday.slice(0, 2), tickets: [], now: NOW })
-    expect(two.multiples.map((multiple) => multiple.short)).toEqual(['Double'])
-    const three = planTicket({ fixtures: sunday, tickets: [], now: NOW })
-    expect(three.multiples.map((multiple) => multiple.short)).toEqual(['Double', 'Treble'])
-    const four = planTicket({
-      fixtures: [...sunday, fixture({ home: 'Roma B', away: 'Monza B', strengths: [2.4, 1] })], tickets: [], now: NOW,
+    // Legs this strong clear the floor even four deep, so every multiple shows.
+    const strong = (index) => fixture({
+      home: `Strong ${index}`, away: `Weak ${index}`, time: `${12 + index}:00`, strengths: [3.4, 0.6],
     })
+    const two = planTicket({ fixtures: [strong(0), strong(1)], tickets: [], now: NOW })
+    expect(two.multiples.map((multiple) => multiple.short)).toEqual(['Double'])
+    const three = planTicket({ fixtures: [strong(0), strong(1), strong(2)], tickets: [], now: NOW })
+    expect(three.multiples.map((multiple) => multiple.short)).toEqual(['Double', 'Treble'])
+    const four = planTicket({ fixtures: [strong(0), strong(1), strong(2), strong(3)], tickets: [], now: NOW })
     const names = four.multiples.map((multiple) => multiple.short)
-    expect(names.slice(0, 2)).toEqual(['Double', 'Treble'])
-    // "All four" only exists when four legs survive the chance floor.
-    expect(names.includes('All four')).toBe(four.selections.length >= 4)
+    expect(four.selections).toHaveLength(4)
+    expect(names).toEqual(['Double', 'Treble', 'All four'])
     // Every multiple names a different fixture for every leg.
     for (const multiple of four.multiples) {
       const legs = multiple.legs.map((id) => four.selections.find((selection) => selection.id === id))

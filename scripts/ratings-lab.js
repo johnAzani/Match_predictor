@@ -169,6 +169,60 @@ export function calibrate(rows, splitDate) {
   }
 }
 
+// The weekly slip, re-measured instead of argued about. Legs are the week's
+// priced picks above the publishing threshold; the rule decides how many of
+// them survive. A slip wins only if every leg does.
+export const SLIP_THRESHOLD = 0.57
+
+export function slipBacktest(rows) {
+  const weekOf = (date) => {
+    const day = new Date(`${date}T00:00:00Z`)
+    if (!Number.isFinite(day.getTime())) return null
+    day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7))
+    return day.toISOString().slice(0, 10)
+  }
+  const weeks = new Map()
+  for (const row of rows) {
+    const confidence = Math.max(...OUTCOMES.map((key) => row.baseline[key]))
+    if (confidence < SLIP_THRESHOLD) continue
+    const key = weekOf(row.date)
+    if (!key) continue
+    if (!weeks.has(key)) weeks.set(key, [])
+    weeks.get(key).push({ confidence, pick: pickOf(row.baseline), actual: row.actual })
+  }
+  const rules = [
+    { id: 'six legs, no floor', max: 6, floor: 0 },
+    { id: 'six legs, one-in-five floor', max: 6, floor: 0.2 },
+    { id: 'four legs, one-in-three floor', max: 4, floor: 1 / 3 },
+  ]
+  const results = rules.map((rule) => {
+    let slips = 0
+    let won = 0
+    let legs = 0
+    let legsWon = 0
+    for (const week of weeks.values()) {
+      const chosen = [...week].sort((a, b) => b.confidence - a.confidence).slice(0, rule.max)
+      while (chosen.length > 2 && chosen.reduce((chance, leg) => chance * leg.confidence, 1) < rule.floor) chosen.pop()
+      if (chosen.length < 2) continue
+      slips += 1
+      legs += chosen.length
+      const hits = chosen.filter((leg) => leg.pick === leg.actual).length
+      legsWon += hits
+      if (hits === chosen.length) won += 1
+    }
+    return {
+      id: rule.id,
+      max: rule.max,
+      floor: rule.floor,
+      slips,
+      winRate: slips ? won / slips : null,
+      averageLegs: slips ? legs / slips : null,
+      legWinRate: legs ? legsWon / legs : null,
+    }
+  })
+  return { weeks: weeks.size, rules: results }
+}
+
 export function walkForward(matches, grid = gridFor(GRID)) {
   const configs = []
   if (Array.isArray(grid)) {
@@ -265,6 +319,7 @@ export function walkForward(matches, grid = gridFor(GRID)) {
     fixtures: matches.length,
     splitDate: cut,
     calibration: calibrate(configs[0]?.rows ?? [], cut),
+    slips: slipBacktest(configs[0]?.rows ?? []),
     thresholds,
     evaluated: results[0]?.count ?? 0,
     baseline,
@@ -290,6 +345,14 @@ function markdown(report) {
     lines.push(`| decay ${row.xi} · rho ${row.rho} | ${row.logLoss.toFixed(4)} | ${row.brier.toFixed(4)} | ${row.deltaBrier >= 0 ? '+' : ''}${row.deltaBrier.toFixed(4)} | ${row.z.toFixed(1)} |`)
   }
   lines.push('', `${report.promotionWorthy} configurations beat the averages model by more than two standard errors.`)
+  const slips = report.slips
+  if (slips?.weeks) {
+    lines.push('', `Weekly slips over ${slips.weeks} weeks with two or more priced legs:`, '',
+      '| rule | slips | weeks won | average legs | legs won |', '| --- | --- | --- | --- | --- |')
+    for (const rule of slips.rules) {
+      lines.push(`| ${rule.id} | ${rule.slips} | ${(rule.winRate * 100).toFixed(0)}% | ${rule.averageLegs.toFixed(2)} | ${(rule.legWinRate * 100).toFixed(0)}% |`)
+    }
+  }
   const calibration = report.calibration
   if (calibration?.best) {
     const test = calibration.test
