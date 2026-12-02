@@ -10,7 +10,7 @@ export const PROMOTION_Z = 2
 const OUTCOMES = ['home', 'draw', 'away']
 
 // Shadow models. They are re-scored on the matches already in the ledger, so
-// they never enter the record as forecasts. The published pick stays poisson-v1
+// they never enter the record as forecasts. The published pick stays poisson-v2
 // until one of these clears the promotion gate.
 export const CHALLENGERS = Object.freeze([
   { id: 'flat-advantage', label: 'No home edge', note: 'Home and away treated the same', model: { homeAdvantage: 1, awayAdvantage: 1 } },
