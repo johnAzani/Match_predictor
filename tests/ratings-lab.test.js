@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { averagesFromHistory, fitRatings, ratingsProbabilities } from '../scripts/lib/ratings.js'
-import { calibrate, completedFixtures, historyMatches, ledgerMatches, walkForward } from '../scripts/ratings-lab.js'
+import { calibrate, completedFixtures, historyMatches, ledgerMatches, slipBacktest, walkForward } from '../scripts/ratings-lab.js'
 
 // Deterministic randomness: a test that passes on Tuesdays only is worse than no
 // test at all.
@@ -228,5 +228,33 @@ describe('calibration', () => {
     const report = calibrate(rows, '2026-04-01')
     expect(report.test).toBeNull()
     expect(report.promotionWorthy).toBe(false)
+  })
+})
+
+describe('weekly slip backtest', () => {
+  it('wins more often when the weakest legs are dropped', () => {
+    // Four weeks of four ~65% legs where three land: the six-leg style slips
+    // keep all four and lose, the floored slip keeps two and wins.
+    const rows = []
+    for (let week = 0; week < 4; week += 1) {
+      const date = `2026-0${3 + week}-02`
+      for (let leg = 0; leg < 4; leg += 1) {
+        rows.push({
+          date,
+          actual: leg === 3 ? 'away' : 'home',
+          baseline: { home: 0.65, draw: 0.2, away: 0.15 },
+        })
+      }
+    }
+    const report = slipBacktest(rows)
+    expect(report.weeks).toBe(4)
+    const loose = report.rules.find((rule) => rule.id === 'six legs, no floor')
+    const floored = report.rules.find((rule) => rule.id === 'four legs, one-in-three floor')
+    expect(loose.averageLegs).toBe(4)
+    expect(loose.winRate).toBe(0)
+    // 0.65 × 0.65 = 0.42 clears one in three; the fourth leg never survives,
+    // and in these weeks the leg that would have lost was that fourth one.
+    expect(floored.averageLegs).toBe(2)
+    expect(floored.winRate).toBe(1)
   })
 })
