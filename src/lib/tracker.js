@@ -1,5 +1,5 @@
 export const TRACKER_VERSION = 1
-export const MODEL_VERSION = 'poisson-v1'
+export const MODEL_VERSION = 'poisson-v2'
 const OUTCOMES = ['home', 'draw', 'away']
 
 const isTimestamp = (value) => typeof value === 'string' && Number.isFinite(Date.parse(value))
