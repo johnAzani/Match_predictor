@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createDataService } from '../server/data-service.js'
+import { createDataService, loadArchivedHistory, seasonFor } from '../server/data-service.js'
 import { updateTracker } from '../server/tracker.js'
 import { TRACKER_VERSION } from '../src/lib/tracker.js'
 import { assertLedgerContinuity } from './lib/ledger-integrity.js'
@@ -57,8 +57,25 @@ try {
       home: result.home, away: result.away,
       homeGoals: result.homeGoals, awayGoals: result.awayGoals,
     })))
-    await writeAtomically(resolve(root, 'public/data/history.json'), { results: history })
-    console.log(`Model history: ${history.length} settled results`)
+    // Three older seasons as well, so the lab compares models on four seasons
+    // rather than two. Failures here are silent by design: a thinner history
+    // still produces an honest report.
+    let archived = []
+    try {
+      archived = await loadArchivedHistory({ fetchImpl, previous: seasonFor(new Date()).previous })
+    } catch (error) {
+      console.warn(`Could not read the archived seasons: ${error.message}`)
+    }
+    const seen = new Set()
+    const merged = []
+    for (const result of [...archived, ...history]) {
+      const key = `${result.date}|${result.home}|${result.away}|${result.homeGoals}-${result.awayGoals}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      merged.push(result)
+    }
+    await writeAtomically(resolve(root, 'public/data/history.json'), { results: merged })
+    console.log(`Model history: ${merged.length} settled results (${history.length} from the feed, ${archived.length} archived)`)
   } catch (error) {
     console.warn(`Could not write the model history: ${error.message}`)
   }
