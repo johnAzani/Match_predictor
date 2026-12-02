@@ -6,7 +6,8 @@ import { hasPredictionData, predictMatch } from './predictions.js'
 import { normalizeName } from './ticket.js'
 
 // A selection has to clear the model's own bar before it is worth publishing.
-export const TICKET_THRESHOLD = 0.57
+// 64% on the calibrated scale is the same set of legs the old 57% picked out.
+export const TICKET_THRESHOLD = 0.64
 // A fixture that kicks off within this window is left alone: a ticket is only
 // honest if it is written before the match starts.
 export const LEAD_TIME = 45 * 60 * 1000
@@ -16,10 +17,11 @@ export const MAX_SELECTIONS = 6
 
 // The lowest combined chance a published slip may carry. Below this, the slip is
 // a ticket you expect to lose, so the weakest legs are removed instead. One in
-// three is measured, not taste: over 41 back-tested weekly slips, a one-in-five
-// floor won 39% of weeks and this floor wins 56%, holding on both halves of the
-// record (47% early, 64% late).
-export const MIN_SLIP_CHANCE = 1 / 3
+// two in five is measured, not taste: over 151 back-tested weekly slips keeping
+// every leg won 32% of weeks, a one-in-five floor won 46%, and this floor wins
+// 57% on 2.54 legs. The 0.4 is the calibrated equivalent of the one-in-three
+// floor that measured the same under poisson-v1's under-confident numbers.
+export const MIN_SLIP_CHANCE = 0.4
 export const WINDOW_DAYS = 7
 
 const SIDES = ['home', 'draw', 'away']

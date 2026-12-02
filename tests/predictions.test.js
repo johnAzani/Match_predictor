@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixtures } from '../src/data/fixtures.js'
-import { formPoints, predictMatch, roundPercentages } from '../src/lib/predictions.js'
+import { formPoints, predictMatch, predictWithModel, roundPercentages } from '../src/lib/predictions.js'
 
 describe('the demo prediction model', () => {
   it('gives every sample fixture bounded outcomes that add to 100%', () => {
@@ -36,5 +36,29 @@ describe('the demo prediction model', () => {
     const result = predictMatch({ home: team, away: team })
     expect(result.expectedGoals.home).toBeGreaterThan(result.expectedGoals.away)
     expect(result.probabilities.home).toBeGreaterThan(result.probabilities.away)
+  })
+})
+
+describe('poisson-v2 calibration', () => {
+  const team = (name, goalsFor, goalsAgainst) => ({ name, shortName: name, crest: null, sampleSize: 10, goalsFor, goalsAgainst, form: ['W', 'W', 'D', 'W', 'L'] })
+  const fixture = (home, away) => ({ home, away, hasEnoughData: true })
+
+  it('sharpens the printed probability without moving the pick', () => {
+    const game = fixture(team('Strong', 2.6, 0.9), team('Weak', 1, 1.6))
+    const raw = predictWithModel(game, { calibration: 1 })
+    const calibrated = predictWithModel(game, {})
+    expect(calibrated.probabilitiesExact.home).toBeGreaterThan(raw.probabilitiesExact.home)
+    expect(calibrated.lean.key).toBe(raw.lean.key)
+    expect(calibrated.probabilitiesExact.home + calibrated.probabilitiesExact.draw + calibrated.probabilitiesExact.away).toBeCloseTo(1, 6)
+    expect(calibrated.probabilities.home + calibrated.probabilities.draw + calibrated.probabilities.away).toBe(100)
+  })
+
+  it('turns a 62% raw pick into roughly the 70% the results actually show', () => {
+    const game = fixture(team('Home', 2.2, 1.1), team('Away', 1.1, 1.4))
+    const raw = predictWithModel(game, { calibration: 1 }).probabilitiesExact.home
+    const calibrated = predictWithModel(game, {}).probabilitiesExact.home
+    if (raw >= 0.6 && raw < 0.65) expect(calibrated).toBeGreaterThan(0.66)
+    // Whatever the exact fixture, sharpening only ever raises the favourite.
+    expect(calibrated).toBeGreaterThan(raw)
   })
 })

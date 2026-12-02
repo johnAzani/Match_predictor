@@ -172,7 +172,7 @@ export function calibrate(rows, splitDate) {
 // The weekly slip, re-measured instead of argued about. Legs are the week's
 // priced picks above the publishing threshold; the rule decides how many of
 // them survive. A slip wins only if every leg does.
-export const SLIP_THRESHOLD = 0.57
+export const SLIP_THRESHOLD = 0.64
 
 export function slipBacktest(rows) {
   const weekOf = (date) => {
@@ -193,7 +193,7 @@ export function slipBacktest(rows) {
   const rules = [
     { id: 'six legs, no floor', max: 6, floor: 0 },
     { id: 'six legs, one-in-five floor', max: 6, floor: 0.2 },
-    { id: 'four legs, one-in-three floor', max: 4, floor: 1 / 3 },
+    { id: 'six legs, two-in-five floor (published)', max: 6, floor: 0.4 },
   ]
   const results = rules.map((rule) => {
     let slips = 0

@@ -57,12 +57,14 @@ export function assessDailyData(feed, tracker, now = Date.now()) {
   }
 }
 
-// Measured over 1,579 walk-forward fixtures (every match priced from the ones
-// before it): publishing everything hit 51.4%, picks rated 60%+ hit 72.7%, and
-// picks rated 65%+ hit 79.6%. Below this line a "pick" is a coin-flip wearing a
-// short price, so none is published at all. It is a filter on confidence, not a
-// claim of value: the price still has to beat the fair one to be worth backing.
-export const MIN_PICK_CONFIDENCE = 0.62
+// Measured over 5,707 walk-forward fixtures (every match priced from the ones
+// before it, four seasons): publishing everything hit 52.3%, picks rated 70%+
+// hit 77.0%, and picks rated 75%+ hit 80.8%. Below this line a "pick" is a
+// coin-flip wearing a short price, so none is published at all. The bar is set
+// on poisson-v2's calibrated numbers and selects the same fixtures the old 62%
+// bar did — the percentages moved, the picks did not. It is a filter on
+// confidence, not a claim of value: the price still has to beat the fair one.
+export const MIN_PICK_CONFIDENCE = 0.7
 
 // Only one single is shown: the highest frozen top-outcome probability among
 // today's eligible public records. The choice is not an odds or value estimate.

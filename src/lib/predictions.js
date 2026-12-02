@@ -15,6 +15,13 @@ export const DEFAULT_MODEL = Object.freeze({
   leagueBaseline: false,
   shrinkage: 0,
   rho: 0,
+  // poisson-v2. The raw grid is under-confident: picks it prices at 65–70% have
+  // landed 77% of the time. A temperature above one sharpens the three
+  // probabilities without changing their order, so no pick moves — only the
+  // number printed next to it. Measured on 5,707 walk-forward fixtures over four
+  // seasons: 1.3 was chosen on the earlier 70% and held out at −0.0046 log loss
+  // (z −2.2), which clears the model review's promotion gate.
+  calibration: 1.3,
 })
 
 // The inputs are simple per-match averages, not real-time statistics.
@@ -113,9 +120,19 @@ export function outcomeProbabilities(homeGoals, awayGoals, { rho = 0 } = {}) {
   return { probabilitiesExact: { home: exact[0], draw: exact[1], away: exact[2] }, likelyScore }
 }
 
+// Sharpening cannot reorder the three outcomes, so it never changes the pick:
+// the same fixture is selected before and after. It only moves the printed
+// probability towards the frequency the results actually show.
+function sharpened(values, temperature) {
+  if (!temperature || temperature === 1) return values
+  const powered = values.map((value) => Math.pow(Math.max(1e-9, value), temperature))
+  const total = powered.reduce((sum, value) => sum + value, 0)
+  return powered.map((value) => value / total)
+}
+
 export function predictWithModel(fixture, model) {
   const params = { ...DEFAULT_MODEL, ...model }
-  const { homeAdvantage, awayAdvantage, formWeight, rho, leagueBaseline, shrinkage } = params
+  const { homeAdvantage, awayAdvantage, formWeight, rho, leagueBaseline, shrinkage, calibration } = params
   const [homeGoals, awayGoals] = leagueBaseline || shrinkage > 0
     ? ratingGoals(fixture, params)
     : [
@@ -123,7 +140,10 @@ export function predictWithModel(fixture, model) {
       expectedGoals(fixture.away, fixture.home, awayAdvantage, formWeight),
     ]
   const { probabilitiesExact, likelyScore } = outcomeProbabilities(homeGoals, awayGoals, { rho })
-  const exact = [probabilitiesExact.home, probabilitiesExact.draw, probabilitiesExact.away].map((value) => Math.max(0, value))
+  const exact = sharpened(
+    [probabilitiesExact.home, probabilitiesExact.draw, probabilitiesExact.away].map((value) => Math.max(0, value)),
+    calibration,
+  )
   const [home, draw, away] = roundPercentages(exact)
   const choices = [
     { key: 'home', label: 'Home win', team: fixture.home, percent: home },

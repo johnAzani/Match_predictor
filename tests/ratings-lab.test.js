@@ -249,10 +249,10 @@ describe('weekly slip backtest', () => {
     const report = slipBacktest(rows)
     expect(report.weeks).toBe(4)
     const loose = report.rules.find((rule) => rule.id === 'six legs, no floor')
-    const floored = report.rules.find((rule) => rule.id === 'four legs, one-in-three floor')
+    const floored = report.rules.find((rule) => rule.id === 'six legs, two-in-five floor (published)')
     expect(loose.averageLegs).toBe(4)
     expect(loose.winRate).toBe(0)
-    // 0.65 × 0.65 = 0.42 clears one in three; the fourth leg never survives,
+    // 0.65 × 0.65 = 0.42 clears two in five; the fourth leg never survives,
     // and in these weeks the leg that would have lost was that fourth one.
     expect(floored.averageLegs).toBe(2)
     expect(floored.winRate).toBe(1)
