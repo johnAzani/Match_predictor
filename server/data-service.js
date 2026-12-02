@@ -50,6 +50,33 @@ async function loadHistorical(season, fetchImpl) {
   return historical.filter((result) => result.status === 'fulfilled').map((result) => result.value)
 }
 
+// Older openfootball seasons, for the model lab only. The site never reads
+// these: they widen the walk-forward sample from two seasons to four, which is
+// what turns a noisy comparison into a decidable one. Each season is fetched
+// separately so one missing file costs a season, not the report.
+export async function loadArchivedHistory({ fetchImpl, previous, seasons = 3, competitions: list = competitions } = {}) {
+  const labels = []
+  let end = Number(String(previous).slice(0, 4))
+  for (let index = 0; index < seasons; index += 1) {
+    end -= 1
+    labels.push(`${end}-${String(end + 1).slice(-2)}`)
+  }
+  const results = []
+  for (const label of labels) {
+    for (const league of list) {
+      try {
+        const text = await githubContent(HISTORY_REPO, `${label}/${league.historicalFile}`, fetchImpl)
+        for (const result of normalizeHistoricalResults(JSON.parse(text))) {
+          results.push({ ...result, league: league.id })
+        }
+      } catch {
+        // A season the archive does not hold is simply not evidence.
+      }
+    }
+  }
+  return results
+}
+
 async function loadSnapshot(now, fetchImpl) {
   const season = seasonFor(now)
   const leaguePromises = competitions.map(async (league) => {

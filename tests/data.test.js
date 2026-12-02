@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { backtest, buildUpcomingFixtures, competitions, normalizeCommunityResults, normalizeHistoricalResults } from '../server/football.js'
-import { createDataService, seasonFor } from '../server/data-service.js'
+import { createDataService, loadArchivedHistory, seasonFor } from '../server/data-service.js'
 
 const league = competitions[0]
 const result = (date, homeGoals = 1, awayGoals = 0) => ({ date, home: 'Alpha', away: 'Beta', homeGoals, awayGoals })
@@ -137,5 +137,34 @@ describe('shared provider cache', () => {
     const provider = mockProvider({ shouldFail: () => true })
     const service = createDataService({ fetchImpl: provider, clock: () => new Date('2026-10-29T10:00:00Z') })
     await expect(service.getMatchday()).rejects.toThrow('No community leagues are available')
+  })
+})
+
+describe('archived seasons for the model lab', () => {
+  const archive = (matches) => ({ ok: true, status: 200, json: async () => ({
+    encoding: 'base64', content: Buffer.from(JSON.stringify({ matches })).toString('base64'),
+  }) })
+
+  it('reads the seasons before the previous one and tags each with its league', async () => {
+    const urls = []
+    const fetchImpl = async (url) => {
+      urls.push(url)
+      return archive([{ date: '2023-08-12', team1: 'Alpha', team2: 'Beta', score: { ft: [2, 1] } }])
+    }
+    const results = await loadArchivedHistory({ fetchImpl, previous: '2025-26', seasons: 2, competitions: [competitions[0]] })
+    expect(urls.every((url) => url.includes('/2024-25/') || url.includes('/2023-24/'))).toBe(true)
+    expect(results).toHaveLength(2)
+    expect(results[0]).toMatchObject({ home: 'Alpha', away: 'Beta', homeGoals: 2, awayGoals: 1, league: 'premier-league' })
+  })
+
+  it('skips a season the archive does not hold instead of failing', async () => {
+    let call = 0
+    const fetchImpl = async () => {
+      call += 1
+      return call === 1 ? { ok: false, status: 404 } : archive([{ date: '2023-09-02', team1: 'Alpha', team2: 'Beta', score: { ft: [0, 0] } }])
+    }
+    const results = await loadArchivedHistory({ fetchImpl, previous: '2025-26', seasons: 2, competitions: [competitions[0]] })
+    expect(results).toHaveLength(1)
+    expect(results[0].league).toBe('premier-league')
   })
 })
