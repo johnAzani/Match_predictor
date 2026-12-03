@@ -1,61 +1,45 @@
 {
   "source": "backup-build/track-record.json",
-  "records": 157,
+  "records": 167,
   "baseline": {
-    "logLoss": 0.9750603770163899,
-    "brier": 0.5792740467585287,
-    "accuracy": 0.5605095541401274
+    "logLoss": 0.9669795126454577,
+    "brier": 0.5730780194652588,
+    "accuracy": 0.562874251497006
   },
   "best": {
-    "id": "k0-rho-0.05-h1.1-f0",
+    "id": "k0-rho-0.12-h1.1-f0.2",
     "params": {
       "shrinkage": 0,
-      "rho": -0.05,
+      "rho": -0.12,
       "homeAdvantage": 1.1,
       "awayAdvantage": 0.9,
-      "formWeight": 0
+      "formWeight": 0.2
     },
-    "count": 157,
-    "logLoss": 0.9714650958496072,
-    "brier": 0.5773633289300157,
-    "accuracy": 0.5286624203821656,
-    "deltaBrier": -0.001910717828513056,
-    "z": -0.2775205229708548
+    "count": 167,
+    "logLoss": 0.9616229105037881,
+    "brier": 0.569792042554306,
+    "accuracy": 0.562874251497006,
+    "deltaBrier": -0.003285976910952606,
+    "z": -0.8390802949684003
   },
   "tenth": {
-    "id": "k0-rho-0.08-h1.06-f0",
+    "id": "k0-rho-0.08-h1.14-f0",
     "params": {
       "shrinkage": 0,
       "rho": -0.08,
-      "homeAdvantage": 1.06,
-      "awayAdvantage": 0.94,
+      "homeAdvantage": 1.14,
+      "awayAdvantage": 0.86,
       "formWeight": 0
     },
-    "count": 157,
-    "logLoss": 0.9733986100272507,
-    "brier": 0.5791454803082617,
-    "accuracy": 0.5477707006369427,
-    "deltaBrier": -0.0001285664502673082,
-    "z": -0.017334863310520518
+    "count": 167,
+    "logLoss": 0.964588641533364,
+    "brier": 0.5722493007719776,
+    "accuracy": 0.5508982035928144,
+    "deltaBrier": -0.0008287186932818267,
+    "z": -0.08987468356260887
   },
   "promotionWorthy": 0,
   "leaderboard": [
-    {
-      "id": "k0-rho-0.05-h1.1-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.05,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9714650958496072,
-      "brier": 0.5773633289300157,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": -0.001910717828513056,
-      "z": -0.2775205229708548
-    },
     {
       "id": "k0-rho-0.12-h1.1-f0.2",
       "params": {
@@ -65,28 +49,28 @@
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9717168972858846,
-      "brier": 0.5769479017561515,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": -0.002326145002377034,
-      "z": -0.5719343837055073
+      "count": 167,
+      "logLoss": 0.9616229105037881,
+      "brier": 0.569792042554306,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": -0.003285976910952606,
+      "z": -0.8390802949684003
     },
     {
-      "id": "k0-rho0-h1.1-f0",
+      "id": "k0-rho-0.05-h1.1-f0",
       "params": {
         "shrinkage": 0,
-        "rho": 0,
+        "rho": -0.05,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.971738781982231,
-      "brier": 0.5774059870062022,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": -0.001868059752326582,
-      "z": -0.31121868101474637
+      "count": 167,
+      "logLoss": 0.9620583000443585,
+      "brier": 0.5706452369223448,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": -0.002432782542914134,
+      "z": -0.36683463964038804
     },
     {
       "id": "k0-rho-0.08-h1.1-f0",
@@ -97,12 +81,12 @@
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9718131389153041,
-      "brier": 0.5776098868344958,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": -0.0016641599240330752,
-      "z": -0.22187011507293172
+      "count": 167,
+      "logLoss": 0.9620805874407637,
+      "brier": 0.5707332668382938,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": -0.0023447526269651043,
+      "z": -0.3240969460294296
     },
     {
       "id": "k0-rho-0.08-h1.1-f0.2",
@@ -113,28 +97,12 @@
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9718902149624138,
-      "brier": 0.5771316360932807,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": -0.0021424106652482497,
-      "z": -0.6574808052209161
-    },
-    {
-      "id": "k0-rho-0.05-h1.1-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.05,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9724174942639072,
-      "brier": 0.5774598088961793,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": -0.001814237862349768,
-      "z": -0.6573193938617059
+      "count": 167,
+      "logLoss": 0.962229370502944,
+      "brier": 0.5701772789820743,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": -0.0029007404831847003,
+      "z": -0.9295094144383281
     },
     {
       "id": "k0-rho-0.12-h1.1-f0",
@@ -145,172 +113,44 @@
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9728554183981575,
-      "brier": 0.5782641906516429,
-      "accuracy": 0.5222929936305732,
-      "deltaBrier": -0.0010098561068857435,
-      "z": -0.12028081578157121
+      "count": 167,
+      "logLoss": 0.9626909246733182,
+      "brier": 0.5711763172888907,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": -0.0019017021763681112,
+      "z": -0.23442640114704105
     },
     {
-      "id": "k0-rho-0.05-h1.06-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.05,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9730340805592597,
-      "brier": 0.5788518342685821,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": -0.0004222124899465761,
-      "z": -0.0625385992584285
-    },
-    {
-      "id": "k0-rho0-h1.06-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": 0,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9732795885420908,
-      "brier": 0.5788221474384769,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": -0.0004518993200520662,
-      "z": -0.07831338904323802
-    },
-    {
-      "id": "k0-rho-0.08-h1.06-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9733986100272507,
-      "brier": 0.5791454803082617,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": -0.0001285664502673082,
-      "z": -0.017334863310520518
-    },
-    {
-      "id": "k0-rho-0.12-h1.06-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9737389901265051,
-      "brier": 0.5791024766841851,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": -0.00017157007434412166,
-      "z": -0.0412677040083795
-    },
-    {
-      "id": "k0-rho-0.08-h1.06-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9738894785286694,
-      "brier": 0.5792357389944883,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": -0.000038307764040746704,
-      "z": -0.011652070435685237
-    },
-    {
-      "id": "k0-rho0-h1.1-f0.2",
+      "id": "k0-rho0-h1.1-f0",
       "params": {
         "shrinkage": 0,
         "rho": 0,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
-        "formWeight": 0.2
+        "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9740799515897183,
-      "brier": 0.578359013226551,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": -0.0009150335319780817,
-      "z": -0.39763844313103963
+      "count": 167,
+      "logLoss": 0.9628793109628849,
+      "brier": 0.5709520245089038,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": -0.002125994956354968,
+      "z": -0.3684596182084391
     },
     {
-      "id": "k0-rho-0.05-h1.06-f0.2",
+      "id": "k0-rho-0.05-h1.1-f0.2",
       "params": {
         "shrinkage": 0,
         "rho": -0.05,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9743987724052293,
-      "brier": 0.5795279702575388,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.00025392349901039055,
-      "z": 0.09329304093125915
-    },
-    {
-      "id": "k0-rho-0.12-h1.06-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9744622423196119,
-      "brier": 0.5798669096747456,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.0005928629162170849,
-      "z": 0.07084576813242617
-    },
-    {
-      "id": "k0-rho-0.05-h1.14-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.05,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9753883749105349,
-      "brier": 0.5797566572467145,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.00048261048818574526,
-      "z": 0.05259693728097133
-    },
-    {
-      "id": "k0-rho0-h1.14-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": 0,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9756155441727694,
-      "brier": 0.5799112990284668,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0006372522699378934,
-      "z": 0.07414205710449787
+      "count": 167,
+      "logLoss": 0.9630843163919,
+      "brier": 0.5706564022208565,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": -0.0024216172444026397,
+      "z": -0.9199882145133551
     },
     {
       "id": "k0-rho-0.12-h1.14-f0.2",
@@ -321,12 +161,28 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9756602788317287,
-      "brier": 0.5787944734425362,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": -0.0004795733159930873,
-      "z": -0.06622748542057097
+      "count": 167,
+      "logLoss": 0.9641988170107213,
+      "brier": 0.5710004227321113,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": -0.0020775967331481773,
+      "z": -0.3012548251097587
+    },
+    {
+      "id": "k0-rho-0.05-h1.14-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.05,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9645542968305345,
+      "brier": 0.5722395434929449,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": -0.0008384759723139998,
+      "z": -0.09528538826700114
     },
     {
       "id": "k0-rho-0.08-h1.14-f0",
@@ -337,12 +193,12 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9757664832650611,
-      "brier": 0.5799294900909471,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0006554433324177936,
-      "z": 0.06819814860258042
+      "count": 167,
+      "logLoss": 0.964588641533364,
+      "brier": 0.5722493007719776,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": -0.0008287186932818267,
+      "z": -0.08987468356260887
     },
     {
       "id": "k0-rho-0.08-h1.14-f0.2",
@@ -353,60 +209,60 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9757956828902926,
-      "brier": 0.5790519317233416,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": -0.00022211503518722477,
-      "z": -0.03235671431783284
+      "count": 167,
+      "logLoss": 0.9647917316145308,
+      "brier": 0.571463318382612,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": -0.001614701082646814,
+      "z": -0.24696260598580805
     },
     {
-      "id": "k0-rho0-h1.06-f0.2",
+      "id": "k0-rho-0.12-h1.06-f0.2",
       "params": {
         "shrinkage": 0,
-        "rho": 0,
+        "rho": -0.12,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9760296844222529,
-      "brier": 0.5803708854300985,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0010968386715699222,
-      "z": 0.5202824125756147
+      "count": 167,
+      "logLoss": 0.9649937865907606,
+      "brier": 0.5726773818584502,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": -0.00040063760680910656,
+      "z": -0.09788234560872332
     },
     {
-      "id": "k0-rho-0.05-h1.14-f0.2",
+      "id": "k0-rho-0.05-h1.06-f0",
       "params": {
         "shrinkage": 0,
         "rho": -0.05,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9762971420856921,
-      "brier": 0.5794317420460527,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0001576952875240327,
-      "z": 0.023625686398047675
-    },
-    {
-      "id": "k16-rho0-h1.1-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": 0,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9767631901855168,
-      "brier": 0.580650945676954,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0013768989184251513,
-      "z": 0.19300854517103402
+      "count": 167,
+      "logLoss": 0.9650316836508526,
+      "brier": 0.5730013332184251,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": -0.00007668624683361289,
+      "z": -0.011736262510300384
+    },
+    {
+      "id": "k0-rho-0.08-h1.06-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.08,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9650879155539684,
+      "brier": 0.5731417222143359,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.00006370274907670334,
+      "z": 0.008856940821978387
     },
     {
       "id": "k0-rho-0.12-h1.14-f0",
@@ -417,60 +273,140 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9768516846301226,
-      "brier": 0.5804777851766876,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0012037384181586527,
-      "z": 0.11711715064108502
+      "count": 167,
+      "logLoss": 0.9652171323633462,
+      "brier": 0.5725797140260847,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": -0.0004983054391743739,
+      "z": -0.050489179618762654
     },
     {
-      "id": "k16-rho-0.05-h1.1-f0.2",
+      "id": "k0-rho0-h1.1-f0.2",
       "params": {
-        "shrinkage": 16,
-        "rho": -0.05,
+        "shrinkage": 0,
+        "rho": 0,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9777168727337474,
-      "brier": 0.5807411364375666,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.00146708967903807,
-      "z": 0.32343320257210273
+      "count": 167,
+      "logLoss": 0.9652993019180921,
+      "brier": 0.5718066225004119,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": -0.0012713969648473415,
+      "z": -0.5789769782199304
     },
     {
-      "id": "k16-rho-0.05-h1.1-f0",
+      "id": "k0-rho0-h1.14-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": 0,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9653577501450841,
+      "brier": 0.5726650951940773,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": -0.00041292427118156186,
+      "z": -0.0500929541788226
+    },
+    {
+      "id": "k0-rho-0.08-h1.06-f0.2",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.08,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.96555414773525,
+      "brier": 0.5730072054328041,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": -0.00007081403245491455,
+      "z": -0.021935179032837215
+    },
+    {
+      "id": "k0-rho-0.05-h1.14-f0.2",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.05,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9656386142174674,
+      "brier": 0.5719965604098677,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": -0.0010814590553909242,
+      "z": -0.1699403425867717
+    },
+    {
+      "id": "k0-rho-0.12-h1.06-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.12,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9657435411908133,
+      "brier": 0.5736594649713226,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.000581445506064098,
+      "z": 0.07150035259876522
+    },
+    {
+      "id": "k0-rho0-h1.06-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9657963379089316,
+      "brier": 0.5732277546266673,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0001497351614084291,
+      "z": 0.026924808296494483
+    },
+    {
+      "id": "k0-rho-0.05-h1.06-f0.2",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.05,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9663741107246829,
+      "brier": 0.573447129544391,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0003691100791325986,
+      "z": 0.1387362632384242
+    },
+    {
+      "id": "k16-rho0-h1.1-f0",
       "params": {
         "shrinkage": 16,
-        "rho": -0.05,
+        "rho": 0,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.977804230135598,
-      "brier": 0.5812563616053069,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0019823148467779206,
-      "z": 0.24049289966935095
-    },
-    {
-      "id": "k16-rho-0.08-h1.1-f0.2",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.08,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9779010043665589,
-      "brier": 0.5807287720174699,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0014547252589405173,
-      "z": 0.28233488958114406
+      "count": 167,
+      "logLoss": 0.9677816679974541,
+      "brier": 0.5742686585145683,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0011906390493094264,
+      "z": 0.17363214081121212
     },
     {
       "id": "k0-rho0-h1.14-f0.2",
@@ -481,44 +417,60 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9779212784351362,
-      "brier": 0.5804101226691987,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0011360759106695724,
-      "z": 0.17346421935215686
+      "count": 167,
+      "logLoss": 0.9678439141859335,
+      "brier": 0.5732292139153249,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.00015119445006581532,
+      "z": 0.024128147262584432
     },
     {
-      "id": "k16-rho0-h1.1-f0.2",
+      "id": "k16-rho-0.08-h1.1-f0.2",
       "params": {
         "shrinkage": 16,
-        "rho": 0,
+        "rho": -0.08,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9782518335107311,
-      "brier": 0.581173042523368,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.001898995764839166,
-      "z": 0.5130307142600504
+      "count": 167,
+      "logLoss": 0.9681402686519978,
+      "brier": 0.5738529739715454,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0007749545062860012,
+      "z": 0.1555111507889444
     },
     {
-      "id": "k16-rho0-h1.06-f0",
+      "id": "k16-rho-0.05-h1.1-f0",
       "params": {
         "shrinkage": 16,
-        "rho": 0,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
+        "rho": -0.05,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9786987599371415,
-      "brier": 0.58238509037694,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0031110436184117437,
-      "z": 0.43028275534478516
+      "count": 167,
+      "logLoss": 0.9682723838019581,
+      "brier": 0.5746047511550921,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0015267316898330068,
+      "z": 0.19221096259654982
+    },
+    {
+      "id": "k16-rho-0.05-h1.1-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.05,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9682956502966709,
+      "brier": 0.5740266445573461,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0009486250920873861,
+      "z": 0.21659099491416287
     },
     {
       "id": "k16-rho-0.12-h1.1-f0.2",
@@ -529,108 +481,28 @@
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.978717119291807,
-      "brier": 0.5810079595488261,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0017339127902974063,
-      "z": 0.2861413506826035
+      "count": 167,
+      "logLoss": 0.9685064587471494,
+      "brier": 0.5739166769139029,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0008386574486440979,
+      "z": 0.14281609324254546
     },
     {
-      "id": "k16-rho-0.08-h1.1-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.08,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9789625361457963,
-      "brier": 0.5819252451319089,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0026511983733801,
-      "z": 0.2956471298155484
-    },
-    {
-      "id": "k16-rho-0.05-h1.06-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.05,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9797701166199171,
-      "brier": 0.5830711037023573,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.00379705694382833,
-      "z": 0.45276127961078977
-    },
-    {
-      "id": "k16-rho0-h1.14-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": 0,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9798655450430401,
-      "brier": 0.5824462532887362,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.0031722065302074694,
-      "z": 0.3511919512015363
-    },
-    {
-      "id": "k10-rho-0.08-h1.1-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.08,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9799446479268334,
-      "brier": 0.5818741266295143,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.0026000798709852487,
-      "z": 0.473289527697306
-    },
-    {
-      "id": "k0-rho-0.05-h1.02-f0",
+      "id": "k0-rho0-h1.06-f0.2",
       "params": {
         "shrinkage": 0,
-        "rho": -0.05,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9800930192527926,
-      "brier": 0.5842695022581251,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.004995455499596496,
-      "z": 0.5604887113101039
-    },
-    {
-      "id": "k16-rho-0.05-h1.06-f0.2",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.05,
+        "rho": 0,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9801022234983313,
-      "brier": 0.5830728596883783,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.003798812929849499,
-      "z": 0.7712764423756047
+      "count": 167,
+      "logLoss": 0.9685300658498678,
+      "brier": 0.5745364698282578,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0014584503629992327,
+      "z": 0.719000040994476
     },
     {
       "id": "k10-rho-0.12-h1.1-f0",
@@ -641,140 +513,76 @@
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9801051008947982,
-      "brier": 0.5816740414657192,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.0023999947071899497,
-      "z": 0.3961330541645738
+      "count": 167,
+      "logLoss": 0.9688962001796304,
+      "brier": 0.5740715266871519,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.000993507221892557,
+      "z": 0.16930448635362316
     },
     {
-      "id": "k10-rho-0.05-h1.1-f0",
+      "id": "k16-rho-0.08-h1.1-f0",
       "params": {
-        "shrinkage": 10,
-        "rho": -0.05,
+        "shrinkage": 16,
+        "rho": -0.08,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9802344884040669,
-      "brier": 0.5822177727869181,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.0029437260283889954,
-      "z": 0.5691429779171885
+      "count": 167,
+      "logLoss": 0.9691020553487937,
+      "brier": 0.5751120685073857,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.002034049042126854,
+      "z": 0.23506668113219817
     },
     {
-      "id": "k0-rho0-h1.02-f0",
+      "id": "k10-rho-0.08-h1.1-f0",
       "params": {
-        "shrinkage": 0,
-        "rho": 0,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
+        "shrinkage": 10,
+        "rho": -0.08,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9802367575139173,
-      "brier": 0.5842090574922533,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.004935010733724483,
-      "z": 0.605564934916033
+      "count": 167,
+      "logLoss": 0.969190094523636,
+      "brier": 0.5744868523071255,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.0014088328418664238,
+      "z": 0.26505686358196895
     },
     {
-      "id": "k16-rho-0.08-h1.06-f0.2",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9803053922797305,
-      "brier": 0.583101765958297,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0038277191997681554,
-      "z": 0.6907008793716526
-    },
-    {
-      "id": "k0-rho-0.08-h1.02-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9805198893129965,
-      "brier": 0.5845823722187091,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.00530832546018014,
-      "z": 0.5616941326894782
-    },
-    {
-      "id": "k16-rho0-h1.06-f0.2",
+      "id": "k16-rho0-h1.14-f0",
       "params": {
         "shrinkage": 16,
         "rho": 0,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9806045262558816,
-      "brier": 0.583440404592894,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.004166357834364999,
-      "z": 1.0220645270716084
-    },
-    {
-      "id": "k16-rho-0.05-h1.14-f0.2",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.05,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9807867687059701,
-      "brier": 0.5820510429519284,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0027769961933999843,
-      "z": 0.3906653071808899
-    },
-    {
-      "id": "k16-rho-0.08-h1.06-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9809465826798313,
-      "brier": 0.583792400528049,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.004518353769520378,
-      "z": 0.4946549796969922
-    },
-    {
-      "id": "k16-rho-0.05-h1.14-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.05,
         "homeAdvantage": 1.14,
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9809530393331571,
-      "brier": 0.582927806134649,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0036537593761201688,
-      "z": 0.37014078765760144
+      "count": 167,
+      "logLoss": 0.9693917947109011,
+      "brier": 0.5751703129380783,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.002092293472819608,
+      "z": 0.2427093053232514
+    },
+    {
+      "id": "k16-rho0-h1.1-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": 0,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.969401499651493,
+      "brier": 0.574726551194427,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0016485317291681035,
+      "z": 0.4621809621552917
     },
     {
       "id": "k16-rho-0.08-h1.14-f0.2",
@@ -785,124 +593,60 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9809980835862638,
-      "brier": 0.5819794264292952,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.002705379670766541,
-      "z": 0.3616281706096709
+      "count": 167,
+      "logLoss": 0.9697723049698388,
+      "brier": 0.5743320361245721,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0012540166593133692,
+      "z": 0.1764805096841979
     },
     {
-      "id": "k16-rho-0.12-h1.1-f0",
+      "id": "k10-rho-0.05-h1.1-f0",
       "params": {
-        "shrinkage": 16,
-        "rho": -0.12,
+        "shrinkage": 10,
+        "rho": -0.05,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9811114610415156,
-      "brier": 0.58318167704835,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.003907630289821311,
-      "z": 0.3913307648607892
+      "count": 167,
+      "logLoss": 0.9698230862613233,
+      "brier": 0.5749917727738544,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.0019137533085952767,
+      "z": 0.3825564668952057
     },
     {
-      "id": "k16-rho-0.12-h1.06-f0.2",
+      "id": "k16-rho-0.05-h1.14-f0",
       "params": {
         "shrinkage": 16,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0.2
+        "rho": -0.05,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9811461163916868,
-      "brier": 0.5834391036776503,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.004165056919121242,
-      "z": 0.6462029636399292
+      "count": 167,
+      "logLoss": 0.9698982811655416,
+      "brier": 0.5753773502221085,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.0022993307568494998,
+      "z": 0.24365250317360698
     },
     {
-      "id": "k16-rho0-h1.14-f0.2",
+      "id": "k16-rho-0.05-h1.14-f0.2",
       "params": {
         "shrinkage": 16,
-        "rho": 0,
+        "rho": -0.05,
         "homeAdvantage": 1.14,
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9812804587284506,
-      "brier": 0.5825736377698383,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.0032995910113095598,
-      "z": 0.4946999520692506
-    },
-    {
-      "id": "k10-rho0-h1.1-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": 0,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9815253498914422,
-      "brier": 0.583148652218753,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.0038746054602239325,
-      "z": 0.7948553204682995
-    },
-    {
-      "id": "k0-rho-0.12-h1.02-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9816681659408579,
-      "brier": 0.5853303405955019,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.006056293836973245,
-      "z": 0.5911970416680379
-    },
-    {
-      "id": "k0-rho-0.12-h1.02-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9817190167117921,
-      "brier": 0.5852840250695066,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.006009978310977671,
-      "z": 0.807475541779806
-    },
-    {
-      "id": "k0-rho-0.08-h1.02-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9817869770325632,
-      "brier": 0.5853912843942102,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.0061172376356812925,
-      "z": 0.8789700606156635
+      "count": 167,
+      "logLoss": 0.9699194343335018,
+      "brier": 0.5745668715827138,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0014888521174552674,
+      "z": 0.220742571468902
     },
     {
       "id": "k16-rho-0.12-h1.14-f0.2",
@@ -913,12 +657,12 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9818535762538338,
-      "brier": 0.5821739022590358,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.002899855500506863,
-      "z": 0.3586268853656885
+      "count": 167,
+      "logLoss": 0.9701518589465716,
+      "brier": 0.5743079594513254,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0012299399860664435,
+      "z": 0.1598123625102944
     },
     {
       "id": "k16-rho-0.08-h1.14-f0",
@@ -929,108 +673,12 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9821409236420875,
-      "brier": 0.5835152937676924,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.004241247009163541,
-      "z": 0.40596368245213627
-    },
-    {
-      "id": "k0-rho-0.05-h1.02-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.05,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9822352213657122,
-      "brier": 0.585664165556291,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.006390118797762161,
-      "z": 0.9560918858285926
-    },
-    {
-      "id": "k10-rho-0.08-h1.06-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9822370554703892,
-      "brier": 0.5842002336356472,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.00492618687711856,
-      "z": 0.8484529633630449
-    },
-    {
-      "id": "k10-rho-0.12-h1.06-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.982420260169471,
-      "brier": 0.584049278750089,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.004775231991560499,
-      "z": 0.747038828388129
-    },
-    {
-      "id": "k10-rho-0.05-h1.06-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.05,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9825089721484812,
-      "brier": 0.5845089763172224,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.005234929558693638,
-      "z": 0.9584999869749465
-    },
-    {
-      "id": "k16-rho-0.12-h1.06-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9831194804626202,
-      "brier": 0.5851234908598937,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.005849444101365088,
-      "z": 0.5746761434841645
-    },
-    {
-      "id": "k10-rho-0.08-h1.14-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.08,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.98332355522838,
-      "brier": 0.5832107937374399,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.003936746978911174,
-      "z": 0.5044232751562627
+      "count": 167,
+      "logLoss": 0.9707384330986419,
+      "brier": 0.5757997948973593,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.002721775432100355,
+      "z": 0.27218505302848073
     },
     {
       "id": "k10-rho-0.12-h1.14-f0",
@@ -1041,12 +689,76 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9835237674890556,
-      "brier": 0.5829431291286551,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.0036690823701260454,
-      "z": 0.44909437678474656
+      "count": 167,
+      "logLoss": 0.9707765134167475,
+      "brier": 0.5744963255243097,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0014183060590506895,
+      "z": 0.18161916697304886
+    },
+    {
+      "id": "k16-rho-0.12-h1.1-f0",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.12,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9708139742827209,
+      "brier": 0.5761532925761059,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.003075273110847185,
+      "z": 0.3186636189830793
+    },
+    {
+      "id": "k16-rho0-h1.14-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": 0,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9710144987308118,
+      "brier": 0.5753599304107188,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.002281910945459994,
+      "z": 0.3605543016033138
+    },
+    {
+      "id": "k10-rho-0.08-h1.14-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.08,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9710549589543931,
+      "brier": 0.5749830326489326,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.001905013183673811,
+      "z": 0.2554680235563174
+    },
+    {
+      "id": "k16-rho0-h1.06-f0",
+      "params": {
+        "shrinkage": 16,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9711921581861367,
+      "brier": 0.5769634593808622,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.0038854399156039296,
+      "z": 0.5532450908989821
     },
     {
       "id": "k10-rho-0.05-h1.14-f0",
@@ -1057,44 +769,92 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9835862628246804,
-      "brier": 0.5836016273663392,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.004327580607810667,
-      "z": 0.5683896905551624
+      "count": 167,
+      "logLoss": 0.9716785173421995,
+      "brier": 0.5755376666520277,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0024596471867689906,
+      "z": 0.33799787345938387
     },
     {
-      "id": "k0-rho0-h1.02-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": 0,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9837658931847142,
-      "brier": 0.5864751357874026,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0072010890288736334,
-      "z": 1.1232827626123905
-    },
-    {
-      "id": "k10-rho0-h1.06-f0",
+      "id": "k10-rho0-h1.1-f0",
       "params": {
         "shrinkage": 10,
         "rho": 0,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9716915622172306,
+      "brier": 0.5761908798036885,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.0031128603384293573,
+      "z": 0.6595698156754985
+    },
+    {
+      "id": "k16-rho-0.05-h1.06-f0",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.05,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9837684564203526,
-      "brier": 0.5853853515438548,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.006111304785326281,
-      "z": 1.1959833356277905
+      "count": 167,
+      "logLoss": 0.9717432344935363,
+      "brier": 0.5773863739445676,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.004308354479308636,
+      "z": 0.5281166705372772
+    },
+    {
+      "id": "k16-rho-0.08-h1.06-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.08,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9719974720833665,
+      "brier": 0.5770890489057874,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.004011029440528458,
+      "z": 0.7311459576784575
+    },
+    {
+      "id": "k16-rho-0.05-h1.06-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.05,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9721155643561229,
+      "brier": 0.5772188250643586,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.004140805599099708,
+      "z": 0.847976339515834
+    },
+    {
+      "id": "k16-rho-0.12-h1.06-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.12,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9724132849207293,
+      "brier": 0.5772148845885905,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.004136865123331613,
+      "z": 0.6494779717698426
     },
     {
       "id": "k16-rho-0.12-h1.14-f0",
@@ -1105,12 +865,12 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.984331708911421,
-      "brier": 0.5846548583300122,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.005380811571483156,
-      "z": 0.4767897190889913
+      "count": 167,
+      "logLoss": 0.9724659199379511,
+      "brier": 0.576719089858855,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.003641070393595848,
+      "z": 0.3365194913254141
     },
     {
       "id": "k0-rho-0.05-h1.18-f0",
@@ -1121,44 +881,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.984819225526645,
-      "brier": 0.5859180367567325,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.006643989998203361,
-      "z": 0.5343989986843611
+      "count": 167,
+      "logLoss": 0.9725267930787741,
+      "brier": 0.5776642647344233,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.004586245269164273,
+      "z": 0.3850769142092796
     },
     {
-      "id": "k10-rho0-h1.14-f0",
+      "id": "k16-rho-0.08-h1.06-f0",
       "params": {
-        "shrinkage": 10,
-        "rho": 0,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
+        "shrinkage": 16,
+        "rho": -0.08,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9848366538689398,
-      "brier": 0.5846045761084072,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.005330529349878322,
-      "z": 0.7139763183722408
-    },
-    {
-      "id": "k0-rho0-h1.18-f0",
-      "params": {
-        "shrinkage": 0,
-        "rho": 0,
-        "homeAdvantage": 1.18,
-        "awayAdvantage": 0.82,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9849228108186668,
-      "brier": 0.5862214583213947,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.006947411562865886,
-      "z": 0.576084787558483
+      "count": 167,
+      "logLoss": 0.9726096961392628,
+      "brier": 0.577950174251024,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.004872154785765352,
+      "z": 0.5479447814534889
     },
     {
       "id": "k0-rho-0.08-h1.18-f0",
@@ -1169,12 +913,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9852754641546316,
-      "brier": 0.5859923182491368,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.006718271490608048,
-      "z": 0.527883811377228
+      "count": 167,
+      "logLoss": 0.9726205819726236,
+      "brier": 0.5775718995876162,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.004493880122357506,
+      "z": 0.368664535238547
+    },
+    {
+      "id": "k10-rho-0.12-h1.06-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.12,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9727319042631354,
+      "brier": 0.5773831075525254,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.004305088087266886,
+      "z": 0.68564229275408
     },
     {
       "id": "k0-rho-0.12-h1.18-f0.2",
@@ -1185,12 +945,60 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9855931240024134,
-      "brier": 0.5845496961756935,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.00527564941716441,
-      "z": 0.47469138731557126
+      "count": 167,
+      "logLoss": 0.9727359448423321,
+      "brier": 0.5761982891388387,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.003120269673579609,
+      "z": 0.29456380574300917
+    },
+    {
+      "id": "k10-rho-0.08-h1.06-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.08,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9729797153005153,
+      "brier": 0.5777447705240265,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.004666751058767639,
+      "z": 0.8187437070500211
+    },
+    {
+      "id": "k16-rho0-h1.06-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9731592739293773,
+      "brier": 0.5778506767759916,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.0047726573107325,
+      "z": 1.1778016315430995
+    },
+    {
+      "id": "k0-rho0-h1.18-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": 0,
+        "homeAdvantage": 1.18,
+        "awayAdvantage": 0.82,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9732365973058043,
+      "brier": 0.5782437470321478,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.005165727566888941,
+      "z": 0.4467968203611741
     },
     {
       "id": "k0-rho-0.08-h1.18-f0.2",
@@ -1201,44 +1009,12 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9856275995577313,
-      "brier": 0.5849026456770666,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.005628598918538045,
-      "z": 0.5162713046477243
-    },
-    {
-      "id": "k16-rho0-h1.02-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": 0,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9856676218205879,
-      "brier": 0.5876828883934662,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.008408841634937549,
-      "z": 0.9056790032462608
-    },
-    {
-      "id": "k0-rho-0.05-h1.18-f0.2",
-      "params": {
-        "shrinkage": 0,
-        "rho": -0.05,
-        "homeAdvantage": 1.18,
-        "awayAdvantage": 0.82,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9860578275775699,
-      "brier": 0.5853487068174915,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.00607466005896259,
-      "z": 0.5622128312977837
+      "count": 167,
+      "logLoss": 0.9732536077610513,
+      "brier": 0.5767593373553899,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0036813178901312625,
+      "z": 0.3538765383976613
     },
     {
       "id": "k0-rho-0.12-h1.18-f0",
@@ -1249,60 +1025,204 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9864700076017171,
-      "brier": 0.586398256980796,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.007124210222267129,
-      "z": 0.5398810636365751
+      "count": 167,
+      "logLoss": 0.9733326283715256,
+      "brier": 0.5777546270058266,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.004676607540567616,
+      "z": 0.36999260160660236
     },
     {
-      "id": "k16-rho-0.05-h1.02-f0",
+      "id": "k0-rho-0.05-h1.02-f0",
       "params": {
-        "shrinkage": 16,
+        "shrinkage": 0,
         "rho": -0.05,
         "homeAdvantage": 1.02,
         "awayAdvantage": 0.98,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9868450169426078,
-      "brier": 0.5884042871645943,
-      "accuracy": 0.5222929936305732,
-      "deltaBrier": 0.009130240406065356,
-      "z": 0.8907994470384906
+      "count": 167,
+      "logLoss": 0.9734799498109966,
+      "brier": 0.5793597260676384,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.0062817066023797,
+      "z": 0.7293180056984297
     },
     {
-      "id": "k0-rho0-h1.18-f0.2",
+      "id": "k10-rho0-h1.14-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": 0,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9735350374718182,
+      "brier": 0.5768124463302717,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0037344268650127787,
+      "z": 0.522354853819128
+    },
+    {
+      "id": "k10-rho-0.05-h1.06-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.05,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9735777419983593,
+      "brier": 0.5782116872710669,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.005133667805807881,
+      "z": 0.9580218957774231
+    },
+    {
+      "id": "k0-rho-0.08-h1.02-f0",
       "params": {
         "shrinkage": 0,
-        "rho": 0,
+        "rho": -0.08,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9736155524837113,
+      "brier": 0.5795250815198758,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.006447062054616705,
+      "z": 0.7043152925351053
+    },
+    {
+      "id": "k0-rho-0.05-h1.18-f0.2",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.05,
         "homeAdvantage": 1.18,
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9875712584378489,
-      "brier": 0.5864274070569935,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.007153360298464344,
-      "z": 0.6648378106235947
+      "count": 167,
+      "logLoss": 0.9740479213545093,
+      "brier": 0.5773603517064427,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.004282332241183749,
+      "z": 0.4148739833270918
     },
     {
-      "id": "k16-rho-0.05-h1.02-f0.2",
+      "id": "k0-rho0-h1.02-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9741152486558854,
+      "brier": 0.5795465160131108,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.006468496547852054,
+      "z": 0.8249184079351696
+    },
+    {
+      "id": "k0-rho-0.12-h1.02-f0.2",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.12,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9743129775710966,
+      "brier": 0.5796914055976212,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.00661338613236217,
+      "z": 0.9136226187578049
+    },
+    {
+      "id": "k16-rho-0.12-h1.06-f0",
       "params": {
         "shrinkage": 16,
+        "rho": -0.12,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9743711533820199,
+      "brier": 0.5790718766477982,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.00599385718253954,
+      "z": 0.604484328125625
+    },
+    {
+      "id": "k0-rho-0.12-h1.02-f0",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.12,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9743790997405093,
+      "brier": 0.5800775109648091,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.00699949149955033,
+      "z": 0.7036305940145805
+    },
+    {
+      "id": "k0-rho-0.08-h1.02-f0.2",
+      "params": {
+        "shrinkage": 0,
+        "rho": -0.08,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9747684448903698,
+      "brier": 0.5799895480456476,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.006911528580388767,
+      "z": 1.025777770650852
+    },
+    {
+      "id": "k10-rho0-h1.06-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.975387287210485,
+      "brier": 0.5793516813365619,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.006273661871303215,
+      "z": 1.2527136342912895
+    },
+    {
+      "id": "k0-rho-0.05-h1.02-f0.2",
+      "params": {
+        "shrinkage": 0,
         "rho": -0.05,
         "homeAdvantage": 1.02,
         "awayAdvantage": 0.98,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9879340459091156,
-      "brier": 0.5890634295846852,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.009789382826156233,
-      "z": 1.2429071114522494
+      "count": 167,
+      "logLoss": 0.9755109832203677,
+      "brier": 0.580406272839565,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.0073282533743061614,
+      "z": 1.136789134213671
     },
     {
       "id": "k16-rho0-h1.18-f0",
@@ -1313,76 +1233,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9880235301498331,
-      "brier": 0.5876838102393157,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.008409763480786495,
-      "z": 0.7023971900894361
+      "count": 167,
+      "logLoss": 0.9760332681644385,
+      "brier": 0.5795788459714147,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.00650082650615553,
+      "z": 0.5694732434245501
     },
     {
-      "id": "k16-rho-0.08-h1.02-f0",
+      "id": "k0-rho0-h1.18-f0.2",
       "params": {
-        "shrinkage": 16,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.988086718442213,
-      "brier": 0.5891477846817298,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.009873737923200867,
-      "z": 0.9065061170928888
-    },
-    {
-      "id": "k16-rho-0.08-h1.02-f0.2",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9882017453398371,
-      "brier": 0.5891146685938234,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.009840621835294735,
-      "z": 1.185516535604026
-    },
-    {
-      "id": "k16-rho0-h1.02-f0.2",
-      "params": {
-        "shrinkage": 16,
+        "shrinkage": 0,
         "rho": 0,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
+        "homeAdvantage": 1.18,
+        "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9883309123072629,
-      "brier": 0.5893944841199314,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.010120437361402787,
-      "z": 1.3810269082981947
-    },
-    {
-      "id": "k16-rho-0.12-h1.02-f0.2",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9891300413946656,
-      "brier": 0.5894822855836422,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.01020823882511314,
-      "z": 1.1392655609481233
+      "count": 167,
+      "logLoss": 0.9761725249907645,
+      "brier": 0.5786949758147784,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.005616956349519138,
+      "z": 0.5450670803771189
     },
     {
       "id": "k16-rho-0.05-h1.18-f0",
@@ -1393,28 +1265,12 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9892364674680509,
-      "brier": 0.5880010447084683,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.008726997949939714,
-      "z": 0.6946378010798572
-    },
-    {
-      "id": "k16-rho-0.05-h1.18-f0.2",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.05,
-        "homeAdvantage": 1.18,
-        "awayAdvantage": 0.82,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9893363269248747,
-      "brier": 0.5869332595946856,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.007659212836156606,
-      "z": 0.7203124022438803
+      "count": 167,
+      "logLoss": 0.9766336848563955,
+      "brier": 0.5796177054640145,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.006539685998755793,
+      "z": 0.5457609271192619
     },
     {
       "id": "k16-rho-0.08-h1.18-f0.2",
@@ -1425,124 +1281,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.989622592578854,
-      "brier": 0.5867855655294636,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.007511518770935001,
-      "z": 0.6917237991762605
+      "count": 167,
+      "logLoss": 0.9769115854990696,
+      "brier": 0.5784524350587957,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.005374415593537003,
+      "z": 0.5215467236398318
     },
     {
-      "id": "k16-rho0-h1.18-f0.2",
+      "id": "k16-rho-0.05-h1.18-f0.2",
       "params": {
         "shrinkage": 16,
-        "rho": 0,
-        "homeAdvantage": 1.18,
-        "awayAdvantage": 0.82,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.989712391898957,
-      "brier": 0.5875710248311826,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.00829697807265385,
-      "z": 0.7987219895166696
-    },
-    {
-      "id": "k10-rho-0.08-h1.02-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.990192377204347,
-      "brier": 0.5902097835749809,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.01093573681645241,
-      "z": 1.2887412440926729
-    },
-    {
-      "id": "k16-rho-0.12-h1.02-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.99034848689306,
-      "brier": 0.5905096131918242,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.011235566433295202,
-      "z": 0.9514318891934007
-    },
-    {
-      "id": "k10-rho-0.05-h1.02-f0",
-      "params": {
-        "shrinkage": 10,
         "rho": -0.05,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9904020625817856,
-      "brier": 0.5904967617565516,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.0112227149980229,
-      "z": 1.3638431587363107
-    },
-    {
-      "id": "k10-rho-0.12-h1.1-f0.2",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.12,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 0.9904321405846117,
-      "brier": 0.5871774694528302,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.007903422694301242,
-      "z": 1.2095628893444406
-    },
-    {
-      "id": "k10-rho-0.12-h1.02-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9904597865201317,
-      "brier": 0.5900883433331424,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.010814296574613578,
-      "z": 1.2113107388277358
-    },
-    {
-      "id": "k16-rho-0.08-h1.18-f0",
-      "params": {
-        "shrinkage": 16,
-        "rho": -0.08,
         "homeAdvantage": 1.18,
         "awayAdvantage": 0.82,
-        "formWeight": 0
+        "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9905030849852795,
-      "brier": 0.5884799490518705,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.009205902293341867,
-      "z": 0.708868086295401
+      "count": 167,
+      "logLoss": 0.9770035179834108,
+      "brier": 0.5787644040681937,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.005686384602934839,
+      "z": 0.5633694547283611
     },
     {
       "id": "k16-rho-0.12-h1.18-f0.2",
@@ -1553,92 +1313,60 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.99058364364806,
-      "brier": 0.5868703645139474,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.007596317755418454,
-      "z": 0.6753922106871413
+      "count": 167,
+      "logLoss": 0.9773694747691457,
+      "brier": 0.5783167416879444,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.005238722222685654,
+      "z": 0.49076522429167346
     },
     {
-      "id": "k10-rho-0.08-h1.1-f0.2",
+      "id": "k16-rho-0.08-h1.18-f0",
       "params": {
-        "shrinkage": 10,
+        "shrinkage": 16,
         "rho": -0.08,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
+        "homeAdvantage": 1.18,
+        "awayAdvantage": 0.82,
+        "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9912994646553861,
-      "brier": 0.5879970909022058,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.00872304414367705,
-      "z": 1.3331172684235884
+      "count": 167,
+      "logLoss": 0.9775328787676281,
+      "brier": 0.5799288782806179,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.006850858815359266,
+      "z": 0.5528216781686294
     },
     {
-      "id": "k10-rho0-h1.02-f0",
+      "id": "k0-rho0-h1.02-f0.2",
       "params": {
-        "shrinkage": 10,
+        "shrinkage": 0,
         "rho": 0,
         "homeAdvantage": 1.02,
         "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9915595032584456,
-      "brier": 0.5913375828460482,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.012063536087519833,
-      "z": 1.5161391691546633
-    },
-    {
-      "id": "k10-rho-0.05-h1.1-f0.2",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.05,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9923162768519276,
-      "brier": 0.5887543319478282,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.009480285189299354,
-      "z": 1.4291059385184444
+      "count": 167,
+      "logLoss": 0.9775401509951482,
+      "brier": 0.5814580201292248,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.00838000066396568,
+      "z": 1.3635597925632714
     },
     {
-      "id": "k10-rho-0.08-h1.18-f0",
+      "id": "k16-rho0-h1.18-f0.2",
       "params": {
-        "shrinkage": 10,
-        "rho": -0.08,
+        "shrinkage": 16,
+        "rho": 0,
         "homeAdvantage": 1.18,
         "awayAdvantage": 0.82,
-        "formWeight": 0
+        "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9923993863096592,
-      "brier": 0.5881381087459681,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.008864061987439335,
-      "z": 0.7936015043430557
-    },
-    {
-      "id": "k10-rho-0.05-h1.18-f0",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.05,
-        "homeAdvantage": 1.18,
-        "awayAdvantage": 0.82,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 0.9925883040020319,
-      "brier": 0.5885875005913505,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.009313453832822158,
-      "z": 0.8420578279413156
+      "count": 167,
+      "logLoss": 0.9780126658722108,
+      "brier": 0.5796736504033222,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.00659563093806331,
+      "z": 0.6679413732583348
     },
     {
       "id": "k10-rho-0.12-h1.18-f0",
@@ -1649,12 +1377,60 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9927041394029344,
-      "brier": 0.5877856675088731,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.008511620750344409,
-      "z": 0.7469377010615376
+      "count": 167,
+      "logLoss": 0.9783923438864472,
+      "brier": 0.5785826326902681,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.00550461322500935,
+      "z": 0.5065502673106448
+    },
+    {
+      "id": "k10-rho-0.08-h1.18-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.08,
+        "homeAdvantage": 1.18,
+        "awayAdvantage": 0.82,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9785917598663488,
+      "brier": 0.5791570085481564,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.006078989082897752,
+      "z": 0.5704592852913315
+    },
+    {
+      "id": "k10-rho-0.12-h1.1-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.12,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9789551997925984,
+      "brier": 0.5793642013360163,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.006286181870757321,
+      "z": 0.9990211600765142
+    },
+    {
+      "id": "k10-rho-0.05-h1.18-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.05,
+        "homeAdvantage": 1.18,
+        "awayAdvantage": 0.82,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.979160039891229,
+      "brier": 0.5797720287208642,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.006694009255605811,
+      "z": 0.6339358394332638
     },
     {
       "id": "k16-rho-0.12-h1.18-f0",
@@ -1665,28 +1441,60 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9928035770054923,
-      "brier": 0.5894629567203153,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.010188909961786289,
-      "z": 0.7478752879263197
+      "count": 167,
+      "logLoss": 0.9793428700309229,
+      "brier": 0.5806875906655067,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.007609571200247734,
+      "z": 0.584823954104706
     },
     {
-      "id": "k10-rho-0.12-h1.06-f0.2",
+      "id": "k16-rho0-h1.02-f0",
+      "params": {
+        "shrinkage": 16,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9796251961891941,
+      "brier": 0.5832895255003182,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.010211506035059452,
+      "z": 1.1304187584953584
+    },
+    {
+      "id": "k10-rho-0.08-h1.1-f0.2",
       "params": {
         "shrinkage": 10,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
+        "rho": -0.08,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9932686601283098,
-      "brier": 0.5901911171821236,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.010917070423594348,
-      "z": 1.5472852962770283
+      "count": 167,
+      "logLoss": 0.9802663905001378,
+      "brier": 0.580387144231488,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.007309124766229261,
+      "z": 1.1606596223244323
+    },
+    {
+      "id": "k16-rho-0.05-h1.02-f0",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.05,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9803118998456742,
+      "brier": 0.5837547961581597,
+      "accuracy": 0.5269461077844312,
+      "deltaBrier": 0.010676776692900809,
+      "z": 1.0687475915756404
     },
     {
       "id": "k10-rho-0.12-h1.14-f0.2",
@@ -1697,12 +1505,12 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9936430866773927,
-      "brier": 0.5878056688623075,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.008531622103778757,
-      "z": 1.0161852234250541
+      "count": 167,
+      "logLoss": 0.980709681424936,
+      "brier": 0.579279491139908,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.006201471674649254,
+      "z": 0.7748015341620849
     },
     {
       "id": "k10-rho0-h1.18-f0",
@@ -1713,28 +1521,92 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9937238714480248,
-      "brier": 0.5896786125893099,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.010404565830780763,
-      "z": 0.9463108525597412
+      "count": 167,
+      "logLoss": 0.9809314462480168,
+      "brier": 0.5811373833307537,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.008059363865494443,
+      "z": 0.7664389198204064
     },
     {
-      "id": "k10-rho-0.08-h1.06-f0.2",
+      "id": "k16-rho-0.08-h1.02-f0",
       "params": {
-        "shrinkage": 10,
+        "shrinkage": 16,
         "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9812618802139584,
+      "brier": 0.584345274613158,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.011267255147899002,
+      "z": 1.060406639568073
+    },
+    {
+      "id": "k16-rho-0.08-h1.02-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.08,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9941104328828645,
-      "brier": 0.5909686660656887,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.011694619307160068,
-      "z": 1.6635687353479247
+      "count": 167,
+      "logLoss": 0.9813418580768125,
+      "brier": 0.5840593591485961,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.010981339683337227,
+      "z": 1.345347814050655
+    },
+    {
+      "id": "k16-rho-0.05-h1.02-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.05,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9813777086480441,
+      "brier": 0.5841636082562653,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.011085588791006303,
+      "z": 1.4330727277556214
+    },
+    {
+      "id": "k10-rho-0.05-h1.1-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.05,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9816188921672712,
+      "brier": 0.5812962819782371,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.008218262512978075,
+      "z": 1.287099861799038
+    },
+    {
+      "id": "k16-rho-0.12-h1.02-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.12,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9818694531796678,
+      "brier": 0.5842201671024072,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.01114214763714792,
+      "z": 1.263044477839762
     },
     {
       "id": "k10-rho-0.08-h1.14-f0.2",
@@ -1745,44 +1617,108 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9944786256976478,
-      "brier": 0.5886748158654419,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.009400769106913062,
-      "z": 1.1151764958352142
+      "count": 167,
+      "logLoss": 0.9820124662400402,
+      "brier": 0.5803528433196462,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.0072748238543873045,
+      "z": 0.9041973296146549
     },
     {
-      "id": "k10-rho0-h1.1-f0.2",
+      "id": "k10-rho-0.12-h1.02-f0",
       "params": {
         "shrinkage": 10,
-        "rho": 0,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
+        "rho": -0.12,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9947332148047833,
-      "brier": 0.5902790332177723,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.011004986459243514,
-      "z": 1.5880107921904532
+      "count": 167,
+      "logLoss": 0.9822820210061353,
+      "brier": 0.5844519902746415,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.01137397080938248,
+      "z": 1.301594867091861
     },
     {
-      "id": "k10-rho-0.05-h1.06-f0.2",
+      "id": "k16-rho0-h1.02-f0.2",
+      "params": {
+        "shrinkage": 16,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9822872926114273,
+      "brier": 0.5847542555326917,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.011676236067432866,
+      "z": 1.6266280298515408
+    },
+    {
+      "id": "k10-rho-0.08-h1.02-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.08,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9824230662456492,
+      "brier": 0.5847790449160746,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.011701025450816029,
+      "z": 1.4112849588062706
+    },
+    {
+      "id": "k10-rho-0.05-h1.02-f0",
       "params": {
         "shrinkage": 10,
         "rho": -0.05,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9829423325195047,
+      "brier": 0.5852206399318681,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.012142620466609192,
+      "z": 1.5124282679037562
+    },
+    {
+      "id": "k16-rho-0.12-h1.02-f0",
+      "params": {
+        "shrinkage": 16,
+        "rho": -0.12,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9831372209534459,
+      "brier": 0.5855040309074133,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.012426011442154323,
+      "z": 1.0776596640831302
+    },
+    {
+      "id": "k10-rho-0.12-h1.06-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.12,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.995106941360958,
-      "brier": 0.5916954713816324,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.01242142462310336,
-      "z": 1.7522177419510516
+      "count": 167,
+      "logLoss": 0.9832385946930778,
+      "brier": 0.5832100870558418,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.010132067590582465,
+      "z": 1.4740741806004067
     },
     {
       "id": "k10-rho-0.05-h1.14-f0.2",
@@ -1793,44 +1729,76 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9954746267158976,
-      "brier": 0.5894671912071959,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.010193144448666959,
-      "z": 1.196489385760117
+      "count": 167,
+      "logLoss": 0.9833612389269437,
+      "brier": 0.5812974540990429,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.008219434633783926,
+      "z": 1.0096023657738065
     },
     {
-      "id": "k10-rho0-h1.06-f0.2",
+      "id": "k10-rho-0.08-h1.06-f0.2",
       "params": {
         "shrinkage": 10,
-        "rho": 0,
+        "rho": -0.08,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9974878743818442,
-      "brier": 0.5931715778662455,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.013897531107716583,
-      "z": 1.8966141667816843
+      "count": 167,
+      "logLoss": 0.9845021015996963,
+      "brier": 0.5841891277646839,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.011111108299425318,
+      "z": 1.6262652890604092
     },
     {
-      "id": "k10-rho0-h1.14-f0.2",
+      "id": "k10-rho0-h1.1-f0.2",
       "params": {
         "shrinkage": 10,
         "rho": 0,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 0.9978624739555748,
-      "brier": 0.5910466525229953,
-      "accuracy": 0.5605095541401274,
-      "deltaBrier": 0.011772605764466483,
-      "z": 1.340698623150354
+      "count": 167,
+      "logLoss": 0.9846017212233504,
+      "brier": 0.5830728033705654,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.009994783905306637,
+      "z": 1.496695624321658
+    },
+    {
+      "id": "k10-rho0-h1.02-f0",
+      "params": {
+        "shrinkage": 10,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9846230159843056,
+      "brier": 0.5863196430480927,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.013241623582834297,
+      "z": 1.7097623233935202
+    },
+    {
+      "id": "k10-rho-0.05-h1.06-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.05,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9858180903036908,
+      "brier": 0.5850667581790807,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.011988738713821782,
+      "z": 1.7426245723458889
     },
     {
       "id": "k6-rho-0.12-h1.1-f0",
@@ -1841,12 +1809,28 @@
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.998614395815485,
-      "brier": 0.5915665850510794,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.012292538292550623,
-      "z": 1.4141635814603173
+      "count": 167,
+      "logLoss": 0.9862684801696323,
+      "brier": 0.583510296838567,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.010432277373308204,
+      "z": 1.2488319107936698
+    },
+    {
+      "id": "k10-rho0-h1.14-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": 0,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9863426182188021,
+      "brier": 0.5831287008260334,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.010050681360774676,
+      "z": 1.1945087825483418
     },
     {
       "id": "k6-rho-0.08-h1.1-f0",
@@ -1857,44 +1841,12 @@
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 0.9999667119586932,
-      "brier": 0.5926704661825866,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.013396419424057955,
-      "z": 1.5193512626390229
-    },
-    {
-      "id": "k6-rho-0.12-h1.06-f0",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.001314058741929,
-      "brier": 0.5945060756105162,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.015232028851987272,
-      "z": 1.6784336393443398
-    },
-    {
-      "id": "k6-rho-0.05-h1.1-f0",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.05,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.0013205867053339,
-      "brier": 0.5936158011526664,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.014341754394137488,
-      "z": 1.6004041624920298
+      "count": 167,
+      "logLoss": 0.9880677981252042,
+      "brier": 0.5848140294087532,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.011736009943494455,
+      "z": 1.3843779736480732
     },
     {
       "id": "k6-rho-0.12-h1.14-f0",
@@ -1905,44 +1857,12 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0021513199993397,
-      "brier": 0.5922649492341213,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.01299090247559232,
-      "z": 1.2733156936646137
-    },
-    {
-      "id": "k10-rho-0.12-h1.02-f0.2",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.002212334262947,
-      "brier": 0.5968694451039037,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.017595398345374855,
-      "z": 1.8333280727960826
-    },
-    {
-      "id": "k6-rho-0.08-h1.06-f0",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.0026422301644424,
-      "brier": 0.5955745804311189,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.016300533672590024,
-      "z": 1.777189833034051
+      "count": 167,
+      "logLoss": 0.9882754555904822,
+      "brier": 0.5834008405295171,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.010322821064258197,
+      "z": 1.057602303370657
     },
     {
       "id": "k10-rho-0.12-h1.18-f0.2",
@@ -1953,44 +1873,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0029351525126478,
-      "brier": 0.592026286549721,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.012752239791192232,
-      "z": 1.109344213962762
+      "count": 167,
+      "logLoss": 0.9885266936951586,
+      "brier": 0.582899461731377,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.009821442266118066,
+      "z": 0.8973962911208746
     },
     {
-      "id": "k10-rho-0.08-h1.02-f0.2",
+      "id": "k10-rho0-h1.06-f0.2",
       "params": {
         "shrinkage": 10,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0029711913877069,
-      "brier": 0.5976130210113512,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.018338974252822514,
-      "z": 1.9199073983240509
+      "count": 167,
+      "logLoss": 0.9887386202482497,
+      "brier": 0.5867934552004019,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.013715435735142995,
+      "z": 1.9318934849842821
     },
     {
-      "id": "k6-rho-0.08-h1.14-f0",
+      "id": "k6-rho-0.05-h1.1-f0",
       "params": {
         "shrinkage": 6,
-        "rho": -0.08,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
+        "rho": -0.05,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0034734067769657,
-      "brier": 0.5934063391653662,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.014132292406837053,
-      "z": 1.368502334451245
+      "count": 167,
+      "logLoss": 0.9897604155550687,
+      "brier": 0.5859088276898003,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.012830808224541346,
+      "z": 1.4882169745830462
     },
     {
       "id": "k10-rho-0.08-h1.18-f0.2",
@@ -2001,60 +1921,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0036792195689435,
-      "brier": 0.5929513552278514,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.013677308469322259,
-      "z": 1.1853670340396065
+      "count": 167,
+      "logLoss": 0.9897628796543331,
+      "brier": 0.5840286040769114,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.010950584611652285,
+      "z": 0.9954182529987642
     },
     {
-      "id": "k10-rho-0.05-h1.02-f0.2",
-      "params": {
-        "shrinkage": 10,
-        "rho": -0.05,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0039062290510015,
-      "brier": 0.5983145747788758,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.01904052802034687,
-      "z": 1.9884405783262051
-    },
-    {
-      "id": "k6-rho-0.05-h1.06-f0",
+      "id": "k6-rho-0.08-h1.14-f0",
       "params": {
         "shrinkage": 6,
-        "rho": -0.05,
+        "rho": -0.08,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.990066065557482,
+      "brier": 0.584743503328742,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.011665483863482705,
+      "z": 1.1793303023784503
+    },
+    {
+      "id": "k6-rho-0.12-h1.06-f0",
+      "params": {
+        "shrinkage": 6,
+        "rho": -0.12,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.003976634199789,
-      "brier": 0.5964942219463956,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.017220175187866494,
-      "z": 1.85278535822842
-    },
-    {
-      "id": "k6-rho0-h1.1-f0",
-      "params": {
-        "shrinkage": 6,
-        "rho": 0,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.0042468708674914,
-      "brier": 0.5954072235888389,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.016133176830310254,
-      "z": 1.7368289238276886
+      "count": 167,
+      "logLoss": 0.9904814659780203,
+      "brier": 0.5873693585543129,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.014291339089054013,
+      "z": 1.6292375243059862
     },
     {
       "id": "k10-rho-0.05-h1.18-f0.2",
@@ -2065,12 +1969,12 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0046116374315586,
-      "brier": 0.5937827790403878,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.014508732281858894,
-      "z": 1.2489872228606291
+      "count": 167,
+      "logLoss": 0.9910661972367464,
+      "brier": 0.5850118258814109,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.011933806416152147,
+      "z": 1.0761508280160457
     },
     {
       "id": "k6-rho-0.05-h1.14-f0",
@@ -2081,44 +1985,76 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0048078635883124,
-      "brier": 0.5943783737734141,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.01510432701488544,
-      "z": 1.4436141367858364
+      "count": 167,
+      "logLoss": 0.9917550062991515,
+      "brier": 0.5858658315386875,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.012787812073429036,
+      "z": 1.2745620329772391
     },
     {
-      "id": "k10-rho0-h1.02-f0.2",
-      "params": {
-        "shrinkage": 10,
-        "rho": 0,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0061859293357895,
-      "brier": 0.5997490595834927,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.02047501282496371,
-      "z": 2.106374628718354
-    },
-    {
-      "id": "k6-rho0-h1.06-f0",
+      "id": "k6-rho-0.08-h1.06-f0",
       "params": {
         "shrinkage": 6,
-        "rho": 0,
+        "rho": -0.08,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.00686784464596,
-      "brier": 0.5982444256012766,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.01897037884274801,
-      "z": 1.9793481985846735
+      "count": 167,
+      "logLoss": 0.9922363153371803,
+      "brier": 0.5886356084448328,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.015557588979573985,
+      "z": 1.756007894126464
+    },
+    {
+      "id": "k6-rho0-h1.1-f0",
+      "params": {
+        "shrinkage": 6,
+        "rho": 0,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9932590959266563,
+      "brier": 0.5879483294899441,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.01487031002468542,
+      "z": 1.661448380552202
+    },
+    {
+      "id": "k10-rho-0.12-h1.02-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.12,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9936235747494724,
+      "brier": 0.5908421805398557,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.017764161074596902,
+      "z": 1.9011195958329858
+    },
+    {
+      "id": "k6-rho-0.05-h1.06-f0",
+      "params": {
+        "shrinkage": 6,
+        "rho": -0.05,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 0.9938945556774805,
+      "brier": 0.5897033459867838,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.016625326521524604,
+      "z": 1.85227021289032
     },
     {
       "id": "k10-rho0-h1.18-f0.2",
@@ -2129,12 +2065,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0069027089331273,
-      "brier": 0.5954218764581848,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.016147829699656172,
-      "z": 1.3652047923736135
+      "count": 167,
+      "logLoss": 0.9939800546979417,
+      "brier": 0.5869013536765041,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.013823334211245472,
+      "z": 1.2212872943858872
+    },
+    {
+      "id": "k10-rho-0.08-h1.02-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": -0.08,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.994783117801478,
+      "brier": 0.5917845810643126,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.01870656159905394,
+      "z": 2.015943010615583
     },
     {
       "id": "k6-rho0-h1.14-f0",
@@ -2145,44 +2097,28 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0077078789424936,
-      "brier": 0.5962115850820543,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.016937538323525455,
-      "z": 1.573500794255237
+      "count": 167,
+      "logLoss": 0.9952529184239451,
+      "brier": 0.5879480703424138,
+      "accuracy": 0.562874251497006,
+      "deltaBrier": 0.014870050877155,
+      "z": 1.4375269815391942
     },
     {
-      "id": "k6-rho-0.12-h1.02-f0",
+      "id": "k10-rho-0.05-h1.02-f0.2",
       "params": {
-        "shrinkage": 6,
-        "rho": -0.12,
+        "shrinkage": 10,
+        "rho": -0.05,
         "homeAdvantage": 1.02,
         "awayAdvantage": 0.98,
-        "formWeight": 0
+        "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0096351289206307,
-      "brier": 0.6009635551360291,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.02168950837749991,
-      "z": 1.9452436581009016
-    },
-    {
-      "id": "k6-rho-0.08-h1.02-f0",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.0108903434509393,
-      "brier": 0.6020034935104414,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.022729446751912696,
-      "z": 2.027799537470259
+      "count": 167,
+      "logLoss": 0.9960221865960015,
+      "brier": 0.5926352279754837,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.01955720851022462,
+      "z": 2.1055389435991065
     },
     {
       "id": "k6-rho-0.12-h1.18-f0",
@@ -2193,28 +2129,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0119801361645873,
-      "brier": 0.5965480241270696,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.017273977368540954,
-      "z": 1.3372239283199672
+      "count": 167,
+      "logLoss": 0.9965472557424906,
+      "brier": 0.5869832860765343,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.013905266611275521,
+      "z": 1.1262220911386487
     },
     {
-      "id": "k6-rho-0.05-h1.02-f0",
+      "id": "k6-rho0-h1.06-f0",
       "params": {
         "shrinkage": 6,
-        "rho": -0.05,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0121706686067502,
-      "brier": 0.6029019118338123,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.023627865075283576,
-      "z": 2.092080552588764
+      "count": 167,
+      "logLoss": 0.9973339420584262,
+      "brier": 0.5916997429838441,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.018621723518585584,
+      "z": 2.0116686126350487
     },
     {
       "id": "k6-rho-0.08-h1.18-f0",
@@ -2225,12 +2161,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0132147495877537,
-      "brier": 0.5977280548358795,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.01845400807735059,
-      "z": 1.41639784237111
+      "count": 167,
+      "logLoss": 0.9982733932196731,
+      "brier": 0.5883652919714675,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.015287272506208458,
+      "z": 1.2260742274930148
+    },
+    {
+      "id": "k10-rho0-h1.02-f0.2",
+      "params": {
+        "shrinkage": 10,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 0.9988163641438995,
+      "brier": 0.5943179140916056,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.02123989462634649,
+      "z": 2.2571665405886563
     },
     {
       "id": "k6-rho-0.05-h1.18-f0",
@@ -2241,28 +2193,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.014488864887975,
-      "brier": 0.5987270517143707,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.01945300495584209,
-      "z": 1.4798212950118697
+      "count": 167,
+      "logLoss": 0.999918767103915,
+      "brier": 0.5895148547304763,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.016436835265217487,
+      "z": 1.3051940158714685
     },
     {
-      "id": "k6-rho0-h1.02-f0",
+      "id": "k6-rho-0.12-h1.02-f0",
       "params": {
         "shrinkage": 6,
-        "rho": 0,
+        "rho": -0.12,
         "homeAdvantage": 1.02,
         "awayAdvantage": 0.98,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0149728441302266,
-      "brier": 0.6046171528887467,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.02534310613021792,
-      "z": 2.2020634711737377
+      "count": 167,
+      "logLoss": 1.0003439088014094,
+      "brier": 0.5948674888609753,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.021789469395716184,
+      "z": 2.017941209850768
+    },
+    {
+      "id": "k6-rho-0.08-h1.02-f0",
+      "params": {
+        "shrinkage": 6,
+        "rho": -0.08,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.002006173936048,
+      "brier": 0.596102213879783,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.0230241944145241,
+      "z": 2.1233628480606805
     },
     {
       "id": "k6-rho0-h1.18-f0",
@@ -2273,12 +2241,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0172980742657096,
-      "brier": 0.6006013977833295,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.021327351024800854,
-      "z": 1.5916719518196714
+      "count": 167,
+      "logLoss": 1.0033529620260102,
+      "brier": 0.5916382120402738,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.01856019257501501,
+      "z": 1.4431029756457883
+    },
+    {
+      "id": "k6-rho-0.05-h1.02-f0",
+      "params": {
+        "shrinkage": 6,
+        "rho": -0.05,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.0035958883561031,
+      "brier": 0.5971466959380446,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.02406867647278591,
+      "z": 2.204335954746991
+    },
+    {
+      "id": "k6-rho0-h1.02-f0",
+      "params": {
+        "shrinkage": 6,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.0069226715366124,
+      "brier": 0.599105088304575,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.026027068839316013,
+      "z": 2.3407384989051265
     },
     {
       "id": "k6-rho-0.12-h1.1-f0.2",
@@ -2289,28 +2289,12 @@
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0202140127739723,
-      "brier": 0.6026237802819283,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.023349733523399425,
-      "z": 1.9757572865122413
-    },
-    {
-      "id": "k6-rho-0.08-h1.1-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.08,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0222070667714047,
-      "brier": 0.6039771210584051,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.024703074299876313,
-      "z": 2.0470222488465764
+      "count": 167,
+      "logLoss": 1.0073640384746052,
+      "brier": 0.5943356307930326,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.0212576113277738,
+      "z": 1.8753994026219638
     },
     {
       "id": "k6-rho-0.12-h1.14-f0.2",
@@ -2321,44 +2305,28 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0227779149609963,
-      "brier": 0.602398710597515,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.02312466383898647,
-      "z": 1.814966338690425
+      "count": 167,
+      "logLoss": 1.0085167800973922,
+      "brier": 0.5934158213954445,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.02033780193018574,
+      "z": 1.667598739370975
     },
     {
-      "id": "k6-rho-0.12-h1.06-f0.2",
+      "id": "k6-rho-0.08-h1.1-f0.2",
       "params": {
         "shrinkage": 6,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0239368971697396,
-      "brier": 0.6063904466813218,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.027116399922792907,
-      "z": 2.203431718414994
-    },
-    {
-      "id": "k6-rho-0.05-h1.1-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.05,
+        "rho": -0.08,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0239872812143236,
-      "brier": 0.6050698659776227,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.025795819219093744,
-      "z": 2.101145920617297
+      "count": 167,
+      "logLoss": 1.0097676672984812,
+      "brier": 0.5958652471615474,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.022787227696288638,
+      "z": 1.9678403394336852
     },
     {
       "id": "k6-rho-0.08-h1.14-f0.2",
@@ -2369,28 +2337,44 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0247583941026839,
-      "brier": 0.6037874239910597,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.024513377232531712,
-      "z": 1.8879694914917697
+      "count": 167,
+      "logLoss": 1.0109274715682657,
+      "brier": 0.5949791377635342,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.021901118298276297,
+      "z": 1.7605091174213348
     },
     {
-      "id": "k6-rho-0.08-h1.06-f0.2",
+      "id": "k6-rho-0.05-h1.1-f0.2",
       "params": {
         "shrinkage": 6,
-        "rho": -0.08,
+        "rho": -0.05,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.0118586538353846,
+      "brier": 0.5970894828843398,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.024011463419080867,
+      "z": 2.037300381627951
+    },
+    {
+      "id": "k6-rho-0.12-h1.06-f0.2",
+      "params": {
+        "shrinkage": 6,
+        "rho": -0.12,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0258954083728828,
-      "brier": 0.6077051480632222,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.028431101304693587,
-      "z": 2.268847482014054
+      "count": 167,
+      "logLoss": 1.0125061929577148,
+      "brier": 0.5989320188456504,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.025853999380391447,
+      "z": 2.184265490242113
     },
     {
       "id": "k6-rho-0.05-h1.14-f0.2",
@@ -2401,76 +2385,28 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0265325415919604,
-      "brier": 0.604905977911671,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.02563193115314243,
-      "z": 1.9437914271809826
+      "count": 167,
+      "logLoss": 1.013026813771608,
+      "brier": 0.5962277397149395,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.023149720249680764,
+      "z": 1.8308616391907115
     },
     {
-      "id": "k6-rho0-h1.1-f0.2",
+      "id": "k6-rho-0.08-h1.06-f0.2",
       "params": {
         "shrinkage": 6,
-        "rho": 0,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0275169201889935,
-      "brier": 0.6070335246168335,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.02775947785830467,
-      "z": 2.19215736251561
-    },
-    {
-      "id": "k6-rho-0.05-h1.06-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.05,
+        "rho": -0.08,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.027648251657746,
-      "brier": 0.6087694517423325,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.029495404983803816,
-      "z": 2.3185708967522802
-    },
-    {
-      "id": "k6-rho0-h1.14-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": 0,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.030058547058225,
-      "brier": 0.6069112588970159,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.02763721213848683,
-      "z": 2.0382668154227868
-    },
-    {
-      "id": "k6-rho0-h1.06-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": 0,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0311293495404972,
-      "brier": 0.6106867585464416,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.03141271178791281,
-      "z": 2.4023050494313276
+      "count": 167,
+      "logLoss": 1.014857102101964,
+      "brier": 0.6004237821105323,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.027345762645273573,
+      "z": 2.2692443180377793
     },
     {
       "id": "k6-rho-0.12-h1.18-f0.2",
@@ -2481,12 +2417,60 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0313283751044517,
-      "brier": 0.60565786682345,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.02638382006492069,
-      "z": 1.7851907615016296
+      "count": 167,
+      "logLoss": 1.0156749923324155,
+      "brier": 0.5961109408541356,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.023032921388876318,
+      "z": 1.6288961008765395
+    },
+    {
+      "id": "k6-rho0-h1.1-f0.2",
+      "params": {
+        "shrinkage": 6,
+        "rho": 0,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.0159125540803136,
+      "brier": 0.599270798574108,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.02619277910884927,
+      "z": 2.15264628945548
+    },
+    {
+      "id": "k6-rho-0.05-h1.06-f0.2",
+      "params": {
+        "shrinkage": 6,
+        "rho": -0.05,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.01690734087337,
+      "brier": 0.6016203364812318,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.028542317015973016,
+      "z": 2.3330861329048918
+    },
+    {
+      "id": "k6-rho0-h1.14-f0.2",
+      "params": {
+        "shrinkage": 6,
+        "rho": 0,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.0171005605687518,
+      "brier": 0.5984479278903134,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.02536990842505444,
+      "z": 1.948613546809807
     },
     {
       "id": "k6-rho-0.08-h1.18-f0.2",
@@ -2497,44 +2481,12 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0332416883678868,
-      "brier": 0.607075103503978,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.02780105674544937,
-      "z": 1.8539825057024248
-    },
-    {
-      "id": "k6-rho-0.12-h1.02-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0333761022537877,
-      "brier": 0.613499214662732,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.03422516790420299,
-      "z": 2.4366796810337426
-    },
-    {
-      "id": "k3-rho-0.12-h1.1-f0",
-      "params": {
-        "shrinkage": 3,
-        "rho": -0.12,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.034046493513003,
-      "brier": 0.61027259143696,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.030998544678431154,
-      "z": 2.175669685596438
+      "count": 167,
+      "logLoss": 1.0180401965670258,
+      "brier": 0.5977004362131871,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.02462241674792841,
+      "z": 1.7143441499033594
     },
     {
       "id": "k6-rho-0.05-h1.18-f0.2",
@@ -2545,44 +2497,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0349708379481743,
-      "brier": 0.6082141918370968,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.02894014507856788,
-      "z": 1.9070562614293771
+      "count": 167,
+      "logLoss": 1.0201104335863296,
+      "brier": 0.5989676074655019,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.02588958800024294,
+      "z": 1.779670590447801
     },
     {
-      "id": "k6-rho-0.08-h1.02-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0352601671220514,
-      "brier": 0.6147777593411698,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.035503712582641296,
-      "z": 2.4956503301015704
-    },
-    {
-      "id": "k3-rho-0.08-h1.1-f0",
+      "id": "k3-rho-0.12-h1.1-f0",
       "params": {
         "shrinkage": 3,
-        "rho": -0.08,
+        "rho": -0.12,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0363742247114274,
-      "brier": 0.6117451084758504,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.032471061717321725,
-      "z": 2.241676992327835
+      "count": 167,
+      "logLoss": 1.0206485738513928,
+      "brier": 0.6021070608271366,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.029029041361877568,
+      "z": 2.12105135280209
+    },
+    {
+      "id": "k6-rho0-h1.06-f0.2",
+      "params": {
+        "shrinkage": 6,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.0208908784623751,
+      "brier": 0.6037568788236086,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.030678859358349908,
+      "z": 2.4391403251356154
     },
     {
       "id": "k3-rho-0.12-h1.14-f0",
@@ -2593,60 +2545,44 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0365580365346094,
-      "brier": 0.6100143427887974,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.030740296030268476,
-      "z": 2.0527665621149644
+      "count": 167,
+      "logLoss": 1.0216691711458938,
+      "brier": 0.6010389002230572,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.027960880757798085,
+      "z": 1.946548607119107
     },
     {
-      "id": "k6-rho-0.05-h1.02-f0.2",
-      "params": {
-        "shrinkage": 6,
-        "rho": -0.05,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0369577182388914,
-      "brier": 0.6158152447629454,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.0365411980044164,
-      "z": 2.5408374658058492
-    },
-    {
-      "id": "k3-rho-0.12-h1.06-f0",
+      "id": "k3-rho-0.08-h1.1-f0",
       "params": {
         "shrinkage": 3,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.0378712637511789,
-      "brier": 0.6140059966464971,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.03473194988796788,
-      "z": 2.361132380491642
-    },
-    {
-      "id": "k3-rho-0.05-h1.1-f0",
-      "params": {
-        "shrinkage": 3,
-        "rho": -0.05,
+        "rho": -0.08,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.038370117948783,
-      "brier": 0.6129063337457711,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.03363228698724242,
-      "z": 2.2915670954589964
+      "count": 167,
+      "logLoss": 1.0233851763307755,
+      "brier": 0.603746796603359,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.03066877713810021,
+      "z": 2.202798811192764
+    },
+    {
+      "id": "k6-rho-0.12-h1.02-f0.2",
+      "params": {
+        "shrinkage": 6,
+        "rho": -0.12,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.0234149073639218,
+      "brier": 0.6070193393177576,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.033941319852498396,
+      "z": 2.5072524840098693
     },
     {
       "id": "k6-rho0-h1.18-f0.2",
@@ -2657,12 +2593,12 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.038432058132176,
-      "brier": 0.6102520475001179,
-      "accuracy": 0.554140127388535,
-      "deltaBrier": 0.030978000741589115,
-      "z": 1.9977428362854546
+      "count": 167,
+      "logLoss": 1.0241452214600582,
+      "brier": 0.6012167156563425,
+      "accuracy": 0.5568862275449101,
+      "deltaBrier": 0.02813869619108362,
+      "z": 1.8901864685178675
     },
     {
       "id": "k3-rho-0.08-h1.14-f0",
@@ -2673,44 +2609,60 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0388763740970044,
-      "brier": 0.6115137444225044,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.032239697663975844,
-      "z": 2.119967317379423
+      "count": 167,
+      "logLoss": 1.0244141070340647,
+      "brier": 0.6027045091135588,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.02962648964830011,
+      "z": 2.0291844156641052
     },
     {
-      "id": "k3-rho-0.08-h1.06-f0",
-      "params": {
-        "shrinkage": 3,
-        "rho": -0.08,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.0401649316363206,
-      "brier": 0.6154447553391102,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.03617070858058147,
-      "z": 2.4227898414693865
-    },
-    {
-      "id": "k6-rho0-h1.02-f0.2",
+      "id": "k6-rho-0.08-h1.02-f0.2",
       "params": {
         "shrinkage": 6,
-        "rho": 0,
+        "rho": -0.08,
         "homeAdvantage": 1.02,
         "awayAdvantage": 0.98,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0403475281999384,
-      "brier": 0.6176884511527553,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.038414404394226734,
-      "z": 2.617585103648655
+      "count": 167,
+      "logLoss": 1.0256740371589792,
+      "brier": 0.6084745365966129,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.03539651713135424,
+      "z": 2.582917548453003
+    },
+    {
+      "id": "k3-rho-0.05-h1.1-f0",
+      "params": {
+        "shrinkage": 3,
+        "rho": -0.05,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.0256914592066613,
+      "brier": 0.6050329128010304,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.031954893335771596,
+      "z": 2.2640810605033272
+    },
+    {
+      "id": "k3-rho-0.12-h1.06-f0",
+      "params": {
+        "shrinkage": 3,
+        "rho": -0.12,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.0259739217844233,
+      "brier": 0.6067673365030436,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.03368931703778434,
+      "z": 2.379100012828133
     },
     {
       "id": "k3-rho-0.05-h1.14-f0",
@@ -2721,44 +2673,28 @@
         "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0408686487659053,
-      "brier": 0.6126947725797173,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.03342072582118909,
-      "z": 2.1708972842382948
+      "count": 167,
+      "logLoss": 1.0267298193015295,
+      "brier": 0.604009566493068,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.030931547027809755,
+      "z": 2.0913509123240837
     },
     {
-      "id": "k3-rho-0.05-h1.06-f0",
+      "id": "k6-rho-0.05-h1.02-f0.2",
       "params": {
-        "shrinkage": 3,
+        "shrinkage": 6,
         "rho": -0.05,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
-        "formWeight": 0
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0421336021131178,
-      "brier": 0.6165810103815124,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.03730696362298401,
-      "z": 2.4694730804960643
-    },
-    {
-      "id": "k3-rho0-h1.1-f0",
-      "params": {
-        "shrinkage": 3,
-        "rho": 0,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.042189255094576,
-      "brier": 0.614945546630475,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.03567149987194643,
-      "z": 2.3751569322543604
+      "count": 167,
+      "logLoss": 1.0276561897413248,
+      "brier": 0.6096441182312969,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.03656609876603787,
+      "z": 2.640172429462276
     },
     {
       "id": "k3-rho-0.12-h1.18-f0",
@@ -2769,44 +2705,60 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.044641598407304,
-      "brier": 0.6130906126066892,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.03381656584816011,
-      "z": 2.025021840952619
+      "count": 167,
+      "logLoss": 1.028309944436742,
+      "brier": 0.6034262749581232,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.030348255492863994,
+      "z": 1.895180308211326
     },
     {
-      "id": "k3-rho0-h1.14-f0",
+      "id": "k3-rho-0.08-h1.06-f0",
       "params": {
         "shrinkage": 3,
-        "rho": 0,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.0446883908932612,
-      "brier": 0.6147662735696187,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.035492226811090044,
-      "z": 2.256458097403874
-    },
-    {
-      "id": "k3-rho0-h1.06-f0",
-      "params": {
-        "shrinkage": 3,
-        "rho": 0,
+        "rho": -0.08,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0459040182842567,
-      "brier": 0.6185792979277946,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.03930525116926556,
-      "z": 2.5478523718217327
+      "count": 167,
+      "logLoss": 1.028660193446516,
+      "brier": 0.6083738250424435,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.03529580557718462,
+      "z": 2.4553659280500337
+    },
+    {
+      "id": "k3-rho0-h1.1-f0",
+      "params": {
+        "shrinkage": 3,
+        "rho": 0,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.0300359888464388,
+      "brier": 0.6072791456849768,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.034201126219718096,
+      "z": 2.3658097346883027
+    },
+    {
+      "id": "k3-rho-0.05-h1.06-f0",
+      "params": {
+        "shrinkage": 3,
+        "rho": -0.05,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.030927258923985,
+      "brier": 0.6096354425384032,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.03655742307314475,
+      "z": 2.512597493941433
     },
     {
       "id": "k3-rho-0.08-h1.18-f0",
@@ -2817,28 +2769,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.046902190167855,
-      "brier": 0.6146087864411328,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.0353347396826041,
-      "z": 2.0894472115767386
+      "count": 167,
+      "logLoss": 1.0310167460550432,
+      "brier": 0.6051092379691031,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.0320312185038444,
+      "z": 1.973412805099303
     },
     {
-      "id": "k3-rho-0.12-h1.02-f0",
+      "id": "k3-rho0-h1.14-f0",
       "params": {
         "shrinkage": 3,
-        "rho": -0.12,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
+        "rho": 0,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0484764497239987,
-      "brier": 0.621285149603822,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.04201110284529288,
-      "z": 2.5827536776721303
+      "count": 167,
+      "logLoss": 1.0310962506742494,
+      "brier": 0.606286462689684,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.033208443224425226,
+      "z": 2.1949239413468193
+    },
+    {
+      "id": "k6-rho0-h1.02-f0.2",
+      "params": {
+        "shrinkage": 6,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.031527500038642,
+      "brier": 0.611736582609326,
+      "accuracy": 0.5389221556886228,
+      "deltaBrier": 0.0386585631440672,
+      "z": 2.7360545995263013
     },
     {
       "id": "k3-rho-0.05-h1.18-f0",
@@ -2849,44 +2817,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0488565527035065,
-      "brier": 0.6158035485518268,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.03652950179329796,
-      "z": 2.138528504504716
+      "count": 167,
+      "logLoss": 1.0333089490751235,
+      "brier": 0.60642684571856,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.03334882625330092,
+      "z": 2.0326143920941995
     },
     {
-      "id": "k3-rho-0.08-h1.02-f0",
+      "id": "k3-rho0-h1.06-f0",
       "params": {
         "shrinkage": 3,
-        "rho": -0.08,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
+        "rho": 0,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.050692213986834,
-      "brier": 0.6226835702760766,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.043409523517548045,
-      "z": 2.638561807086918
-    },
-    {
-      "id": "k3-rho-0.05-h1.02-f0",
-      "params": {
-        "shrinkage": 3,
-        "rho": -0.05,
-        "homeAdvantage": 1.02,
-        "awayAdvantage": 0.98,
-        "formWeight": 0
-      },
-      "count": 157,
-      "logLoss": 1.052602488402303,
-      "brier": 0.6237899187558932,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.044515871997363836,
-      "z": 2.681048894564536
+      "count": 167,
+      "logLoss": 1.0352034571185904,
+      "brier": 0.6118416970361196,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.03876367757086036,
+      "z": 2.6077291007643426
     },
     {
       "id": "k3-rho0-h1.18-f0",
@@ -2897,44 +2849,60 @@
         "awayAdvantage": 0.82,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0526234288019911,
-      "brier": 0.6178972492914501,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.03862320253292142,
-      "z": 2.221446878981817
+      "count": 167,
+      "logLoss": 1.0376459689616562,
+      "brier": 0.6087237490420774,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.03564572957681871,
+      "z": 2.131888841785885
     },
     {
-      "id": "k3-rho0-h1.02-f0",
+      "id": "k3-rho-0.12-h1.02-f0",
       "params": {
         "shrinkage": 3,
-        "rho": 0,
+        "rho": -0.12,
         "homeAdvantage": 1.02,
         "awayAdvantage": 0.98,
         "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0562754387846653,
-      "brier": 0.6257390473440703,
-      "accuracy": 0.5286624203821656,
-      "deltaBrier": 0.04646500058554139,
-      "z": 2.7528131296208254
+      "count": 167,
+      "logLoss": 1.0380709753291302,
+      "brier": 0.6150866956975809,
+      "accuracy": 0.5269461077844312,
+      "deltaBrier": 0.042008676232321594,
+      "z": 2.6777314041590015
     },
     {
-      "id": "k3-rho-0.12-h1.1-f0.2",
+      "id": "k3-rho-0.08-h1.02-f0",
       "params": {
         "shrinkage": 3,
-        "rho": -0.12,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
+        "rho": -0.08,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
       },
-      "count": 157,
-      "logLoss": 1.0597381925841474,
-      "brier": 0.6239753435521833,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.04470129679365468,
-      "z": 2.5671717555951186
+      "count": 167,
+      "logLoss": 1.0406643761932384,
+      "brier": 0.6166528506486151,
+      "accuracy": 0.5269461077844312,
+      "deltaBrier": 0.043574831183356345,
+      "z": 2.746424426028895
+    },
+    {
+      "id": "k3-rho-0.05-h1.02-f0",
+      "params": {
+        "shrinkage": 3,
+        "rho": -0.05,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.042861992376368,
+      "brier": 0.6178846365963468,
+      "accuracy": 0.5269461077844312,
+      "deltaBrier": 0.04480661713108748,
+      "z": 2.7982295418116436
     },
     {
       "id": "k3-rho-0.12-h1.14-f0.2",
@@ -2945,28 +2913,44 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.059918577802813,
-      "brier": 0.6232350360272916,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.04396098926876279,
-      "z": 2.4683638326787634
+      "count": 167,
+      "logLoss": 1.0449640182063473,
+      "brier": 0.6142264887833107,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.04114846931805175,
+      "z": 2.4079604602349005
     },
     {
-      "id": "k3-rho-0.08-h1.1-f0.2",
+      "id": "k3-rho-0.12-h1.1-f0.2",
       "params": {
         "shrinkage": 3,
-        "rho": -0.08,
+        "rho": -0.12,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0622623664317188,
-      "brier": 0.6253787318528347,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.046104685094305875,
-      "z": 2.6134277219498347
+      "count": 167,
+      "logLoss": 1.046076088174924,
+      "brier": 0.6157328214588715,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.04265480199361288,
+      "z": 2.5517187178951706
+    },
+    {
+      "id": "k3-rho0-h1.02-f0",
+      "params": {
+        "shrinkage": 3,
+        "rho": 0,
+        "homeAdvantage": 1.02,
+        "awayAdvantage": 0.98,
+        "formWeight": 0
+      },
+      "count": 167,
+      "logLoss": 1.0470226273851133,
+      "brier": 0.6200419877426528,
+      "accuracy": 0.5269461077844312,
+      "deltaBrier": 0.04696396827739389,
+      "z": 2.8848229233310825
     },
     {
       "id": "k3-rho-0.08-h1.14-f0.2",
@@ -2977,44 +2961,28 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0624546986220644,
-      "brier": 0.624669763981418,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.04539571722288914,
-      "z": 2.5163103646588465
+      "count": 167,
+      "logLoss": 1.0478636643859875,
+      "brier": 0.6157941525504228,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.04271613308516397,
+      "z": 2.4664258469312483
     },
     {
-      "id": "k3-rho-0.05-h1.1-f0.2",
+      "id": "k3-rho-0.08-h1.1-f0.2",
       "params": {
         "shrinkage": 3,
-        "rho": -0.05,
+        "rho": -0.08,
         "homeAdvantage": 1.1,
         "awayAdvantage": 0.9,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.064352699203296,
-      "brier": 0.6264647697620132,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.0471907230034844,
-      "z": 2.6483838854611914
-    },
-    {
-      "id": "k3-rho-0.05-h1.14-f0.2",
-      "params": {
-        "shrinkage": 3,
-        "rho": -0.05,
-        "homeAdvantage": 1.14,
-        "awayAdvantage": 0.86,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.0645573204638676,
-      "brier": 0.6257790418464313,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.04650499508790233,
-      "z": 2.5525341109703983
+      "count": 167,
+      "logLoss": 1.0489489579904403,
+      "brier": 0.6172725160734568,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.044194496608197895,
+      "z": 2.608589380656096
     },
     {
       "id": "k3-rho-0.12-h1.18-f0.2",
@@ -3025,28 +2993,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0656026713051054,
-      "brier": 0.6251825153226561,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.045908468564127246,
-      "z": 2.415659975081429
+      "count": 167,
+      "logLoss": 1.0494481008984977,
+      "brier": 0.6155750741853449,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.04249705472008613,
+      "z": 2.329688902815137
     },
     {
-      "id": "k3-rho-0.12-h1.06-f0.2",
+      "id": "k3-rho-0.05-h1.14-f0.2",
       "params": {
         "shrinkage": 3,
-        "rho": -0.12,
-        "homeAdvantage": 1.06,
-        "awayAdvantage": 0.94,
+        "rho": -0.05,
+        "homeAdvantage": 1.14,
+        "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0658552485393336,
-      "brier": 0.62786856015421,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.048594513395681334,
-      "z": 2.710133605653949
+      "count": 167,
+      "logLoss": 1.0502408300044332,
+      "brier": 0.6170024413740083,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.04392442190874936,
+      "z": 2.510312854478476
+    },
+    {
+      "id": "k3-rho-0.05-h1.1-f0.2",
+      "params": {
+        "shrinkage": 3,
+        "rho": -0.05,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.0513028799753978,
+      "brier": 0.6184601418448272,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.045382122379568464,
+      "z": 2.6512596583413206
     },
     {
       "id": "k3-rho-0.08-h1.18-f0.2",
@@ -3057,44 +3041,28 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0681098698179454,
-      "brier": 0.6266400648106291,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.04736601805210017,
-      "z": 2.463899295494929
+      "count": 167,
+      "logLoss": 1.0523355098227514,
+      "brier": 0.6171616110991172,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.044083591633858235,
+      "z": 2.387644120947465
     },
     {
-      "id": "k3-rho0-h1.1-f0.2",
+      "id": "k3-rho-0.12-h1.06-f0.2",
       "params": {
         "shrinkage": 3,
-        "rho": 0,
-        "homeAdvantage": 1.1,
-        "awayAdvantage": 0.9,
-        "formWeight": 0.2
-      },
-      "count": 157,
-      "logLoss": 1.068224141085879,
-      "brier": 0.6283358664042338,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.04906181964570494,
-      "z": 2.7070453785466535
-    },
-    {
-      "id": "k3-rho-0.08-h1.06-f0.2",
-      "params": {
-        "shrinkage": 3,
-        "rho": -0.08,
+        "rho": -0.12,
         "homeAdvantage": 1.06,
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0683385042470068,
-      "brier": 0.6292379757506615,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.049963928992132714,
-      "z": 2.7540244457546166
+      "count": 167,
+      "logLoss": 1.0536783493329316,
+      "brier": 0.620603757579015,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.04752573811375633,
+      "z": 2.7582844495094503
     },
     {
       "id": "k3-rho0-h1.14-f0.2",
@@ -3105,12 +3073,12 @@
         "awayAdvantage": 0.86,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0684557757094706,
-      "brier": 0.6276883329956133,
-      "accuracy": 0.5477707006369427,
-      "deltaBrier": 0.04841428623708418,
-      "z": 2.613298661510518
+      "count": 167,
+      "logLoss": 1.0546010432729087,
+      "brier": 0.6190753825615225,
+      "accuracy": 0.5508982035928144,
+      "deltaBrier": 0.045997363096263386,
+      "z": 2.5834094538423895
     },
     {
       "id": "k3-rho-0.05-h1.18-f0.2",
@@ -3121,12 +3089,44 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.070195876183021,
-      "brier": 0.6277663536567575,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.04849230689822872,
-      "z": 2.5003927350153576
+      "count": 167,
+      "logLoss": 1.0547083724043065,
+      "brier": 0.6183838896404047,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.045305870175145785,
+      "z": 2.431242758490875
+    },
+    {
+      "id": "k3-rho0-h1.1-f0.2",
+      "params": {
+        "shrinkage": 3,
+        "rho": 0,
+        "homeAdvantage": 1.1,
+        "awayAdvantage": 0.9,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.0556181254276096,
+      "brier": 0.6204992710885985,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.04742125162333955,
+      "z": 2.7223001171022516
+    },
+    {
+      "id": "k3-rho-0.08-h1.06-f0.2",
+      "params": {
+        "shrinkage": 3,
+        "rho": -0.08,
+        "homeAdvantage": 1.06,
+        "awayAdvantage": 0.94,
+        "formWeight": 0.2
+      },
+      "count": 167,
+      "logLoss": 1.056495487118638,
+      "brier": 0.6221112631130461,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.049033243647787106,
+      "z": 2.8121237918648943
     },
     {
       "id": "k3-rho-0.05-h1.06-f0.2",
@@ -3137,12 +3137,12 @@
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0703964478307264,
-      "brier": 0.6302988648123103,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.05102481805378146,
-      "z": 2.7872482354557264
+      "count": 167,
+      "logLoss": 1.0588060602342122,
+      "brier": 0.6232751359800118,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.05019711651475288,
+      "z": 2.8525738716913303
     },
     {
       "id": "k3-rho0-h1.18-f0.2",
@@ -3153,12 +3153,12 @@
         "awayAdvantage": 0.82,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.074076472389762,
-      "brier": 0.6297037507823071,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.050429704023778436,
-      "z": 2.561692043259445
+      "count": 167,
+      "logLoss": 1.0590708892321656,
+      "brier": 0.6204797935020084,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.0474017740367497,
+      "z": 2.5040259111645122
     },
     {
       "id": "k3-rho0-h1.06-f0.2",
@@ -3169,12 +3169,12 @@
         "awayAdvantage": 0.94,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0742104685577212,
-      "brier": 0.6321287016601506,
-      "accuracy": 0.5414012738853503,
-      "deltaBrier": 0.052854654901621896,
-      "z": 2.84310494506949
+      "count": 167,
+      "logLoss": 1.0630458976742867,
+      "brier": 0.6252754376146605,
+      "accuracy": 0.5449101796407185,
+      "deltaBrier": 0.05219741814940163,
+      "z": 2.9200197303033417
     },
     {
       "id": "k3-rho-0.12-h1.02-f0.2",
@@ -3185,12 +3185,12 @@
         "awayAdvantage": 0.98,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.07835612531099,
-      "brier": 0.6350516136370563,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.0557775668785273,
-      "z": 2.8954743691575042
+      "count": 167,
+      "logLoss": 1.0677071179439988,
+      "brier": 0.6288834169745082,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.05580539750924911,
+      "z": 3.0099542224790827
     },
     {
       "id": "k3-rho-0.08-h1.02-f0.2",
@@ -3201,12 +3201,12 @@
         "awayAdvantage": 0.98,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0807702825214538,
-      "brier": 0.6363851569109032,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.05711111015237461,
-      "z": 2.9366230039087227
+      "count": 167,
+      "logLoss": 1.0704413194509566,
+      "brier": 0.630355772876413,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.057277753411154236,
+      "z": 3.0601064032246557
     },
     {
       "id": "k3-rho-0.05-h1.02-f0.2",
@@ -3217,12 +3217,12 @@
         "awayAdvantage": 0.98,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.082776372233272,
-      "brier": 0.6374195391574388,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.05814549239890975,
-      "z": 2.9678552081138654
+      "count": 167,
+      "logLoss": 1.0726897828491586,
+      "brier": 0.6314937351655967,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.058415715700337593,
+      "z": 3.097888288990687
     },
     {
       "id": "k3-rho0-h1.02-f0.2",
@@ -3233,12 +3233,12 @@
         "awayAdvantage": 0.98,
         "formWeight": 0.2
       },
-      "count": 157,
-      "logLoss": 1.0865037144753422,
-      "brier": 0.6392059699277247,
-      "accuracy": 0.535031847133758,
-      "deltaBrier": 0.05993192316919586,
-      "z": 3.0205172937209688
+      "count": 167,
+      "logLoss": 1.0768260810294386,
+      "brier": 0.6334517231616376,
+      "accuracy": 0.5329341317365269,
+      "deltaBrier": 0.06037370369637857,
+      "z": 3.16107231738917
     }
   ]
 }
